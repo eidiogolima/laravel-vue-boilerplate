@@ -83,4 +83,69 @@ return [
         'resumed' => 'Suscripción reanudada.',
         'plan_changed' => 'Plan de la suscripción cambiado.',
     ],
+    'integrations' => [
+        'stripe' => [
+            'name' => 'Stripe',
+            'description' => 'Cobro de suscripciones, checkout y facturas para los equipos.',
+            'requirements' => [
+                'stripe_key' => 'Clave pública de la API',
+                'stripe_secret' => 'Clave secreta de la API',
+                'stripe_webhook_secret' => 'Secreto de firma del webhook',
+                'stripe_paid_plan' => 'Al menos un plan de pago creado en Stripe',
+            ],
+            'activation_steps' => [
+                'Abre el panel de Stripe y copia las claves de API pública y secreta.',
+                'Agrega STRIPE_KEY y STRIPE_SECRET al archivo .env.',
+                'Crea un endpoint de webhook que apunte a /stripe/webhook y copia su secreto de firma en STRIPE_WEBHOOK_SECRET.',
+                'Crea al menos un plan de pago en Admin > Planes para sincronizarlo con Stripe.',
+                'Ejecuta php artisan config:clear para aplicar los cambios.',
+            ],
+            'deactivation_steps' => [
+                'Cancela o migra las suscripciones activas en Admin > Suscripciones.',
+                'Elimina STRIPE_KEY, STRIPE_SECRET y STRIPE_WEBHOOK_SECRET del archivo .env.',
+                'Desactiva el endpoint de webhook en el panel de Stripe.',
+                'Ejecuta php artisan config:clear para aplicar los cambios.',
+            ],
+        ],
+        'google' => [
+            'name' => 'Inicio de sesión con Google',
+            'description' => 'Permite iniciar sesión y registrarse con la cuenta de Google.',
+            'requirements' => [
+                'google_client_id' => 'ID de cliente OAuth',
+                'google_client_secret' => 'Secreto de cliente OAuth',
+            ],
+            'activation_steps' => [
+                'En la consola de Google Cloud, crea un cliente OAuth de tipo Aplicación web.',
+                'Agrega /auth/google/callback de la URL de tu aplicación como URI de redirección autorizada.',
+                'Define GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET en el archivo .env.',
+                'Ejecuta php artisan config:clear para aplicar los cambios.',
+            ],
+            'deactivation_steps' => [
+                'Elimina GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET del archivo .env.',
+                'Ejecuta php artisan config:clear para aplicar los cambios.',
+                'Opcionalmente, elimina el cliente OAuth en la consola de Google Cloud.',
+                'Quienes solo inician sesión con Google deben restablecer su contraseña para mantener el acceso.',
+            ],
+        ],
+        'mail' => [
+            'name' => 'Envío de correos',
+            'description' => 'Envía correos de verificación, restablecimiento de contraseña, invitaciones y cobros.',
+            'requirements' => [
+                'mail_mailer' => 'Proveedor de correo distinto de log o array',
+                'mail_sender' => 'Dirección de remitente personalizada',
+                'mail_host' => 'Host SMTP que no sea local',
+            ],
+            'activation_steps' => [
+                'Elige un proveedor (SMTP, Resend, Postmark o SES) y obtén sus credenciales.',
+                'Define MAIL_MAILER y las credenciales del proveedor, como MAIL_HOST, MAIL_PORT, MAIL_USERNAME y MAIL_PASSWORD, en el archivo .env.',
+                'Define MAIL_FROM_ADDRESS con un remitente verificado en tu proveedor.',
+                'Ejecuta php artisan config:clear y envía una prueba desde Admin > Plantillas de correo.',
+            ],
+            'deactivation_steps' => [
+                'Define MAIL_MAILER=log en el archivo .env para dejar de enviar correos reales.',
+                'Ejecuta php artisan config:clear para aplicar los cambios.',
+                'Los correos de verificación, restablecimiento de contraseña e invitación dejarán de llegar.',
+            ],
+        ],
+    ],
 ];

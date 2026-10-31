@@ -513,5 +513,13 @@
     "Trial ends :date": "La prueba termina el :date",
     "Trialing": "En prueba",
     "Unlimited": "Ilimitado",
-    "Update the details of :name.": "Actualiza los detalles de :name."
+    "Update the details of :name.": "Actualiza los detalles de :name.",
+    "Configured": "Configurado",
+    "Documentation": "Documentación",
+    "How to activate": "Cómo activar",
+    "How to deactivate": "Cómo desactivar",
+    "Incomplete setup": "Configuración incompleta",
+    "Integrations": "Integraciones",
+    "Pending: :items. Follow the activation steps below.": "Pendiente: :items. Sigue los pasos de activación a continuación.",
+    "See which external services are connected and what to do to turn each one on or off.": "Consulta qué servicios externos están conectados y qué hacer para activar o desactivar cada uno."
 }

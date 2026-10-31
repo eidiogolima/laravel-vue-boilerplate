@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Admin\EmailTemplateController;
 use App\Http\Controllers\Admin\ErrorLogController;
+use App\Http\Controllers\Admin\IntegrationController;
 use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\SubscriptionController;
 use App\Http\Controllers\Admin\UserController;
@@ -17,6 +18,8 @@ Route::middleware(['auth', 'verified', 'can:viewAny,'.User::class])
         Route::redirect('/', '/admin/users')->name('dashboard');
 
         Route::resource('users', UserController::class)->except('show');
+
+        Route::get('integrations', [IntegrationController::class, 'index'])->name('integrations.index');
 
         Route::resource('plans', PlanController::class)->except('show');
         Route::patch('plans/{plan}/default', [PlanController::class, 'setDefault'])->name('plans.default');

@@ -50,3 +50,22 @@ export type EmailTemplate = {
 };
 
 export type EmailPreviewScheme = 'light' | 'dark';
+
+export type IntegrationStatus = 'active' | 'incomplete' | 'inactive';
+
+export type IntegrationRequirement = {
+    label: string;
+    environment_variable: string | null;
+    is_met: boolean;
+};
+
+export type Integration = {
+    value: string;
+    name: string;
+    description: string;
+    status: IntegrationStatus;
+    requirements: IntegrationRequirement[];
+    activation_steps: string[];
+    deactivation_steps: string[];
+    documentation_url: string;
+};

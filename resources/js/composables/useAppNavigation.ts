@@ -7,12 +7,14 @@ import {
     Layers,
     LayoutGrid,
     Mail,
+    Plug,
     Users,
     UsersRound,
 } from '@lucide/vue';
 import type { ComputedRef } from 'vue';
 import { computed } from 'vue';
 import { components, dashboard } from '@/routes';
+import { index as integrationsIndex } from '@/routes/admin/integrations';
 import { index as plansIndex } from '@/routes/admin/plans';
 import { index as subscriptionsIndex } from '@/routes/admin/subscriptions';
 import { index as emailTemplatesIndex } from '@/routes/admin/email-templates';
@@ -50,6 +52,7 @@ export function useAdminNavigation(): ComputedRef<NavItem[]> {
             icon: CreditCard,
         },
         { title: 'Email templates', href: emailTemplatesIndex(), icon: Mail },
+        { title: 'Integrations', href: integrationsIndex(), icon: Plug },
         {
             title: 'Error logs',
             href: errorLogsIndex(),

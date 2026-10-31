@@ -83,4 +83,69 @@ return [
         'resumed' => 'Subscription resumed.',
         'plan_changed' => 'Subscription plan changed.',
     ],
+    'integrations' => [
+        'stripe' => [
+            'name' => 'Stripe',
+            'description' => 'Subscription billing, checkout and invoices for teams.',
+            'requirements' => [
+                'stripe_key' => 'Publishable API key',
+                'stripe_secret' => 'Secret API key',
+                'stripe_webhook_secret' => 'Webhook signing secret',
+                'stripe_paid_plan' => 'At least one paid plan created in Stripe',
+            ],
+            'activation_steps' => [
+                'Open the Stripe dashboard and copy the publishable and secret API keys.',
+                'Add STRIPE_KEY and STRIPE_SECRET to the .env file.',
+                'Create a webhook endpoint pointing to /stripe/webhook and copy its signing secret into STRIPE_WEBHOOK_SECRET.',
+                'Create at least one paid plan in Admin > Plans so it is synchronized with Stripe.',
+                'Run php artisan config:clear to apply the changes.',
+            ],
+            'deactivation_steps' => [
+                'Cancel or migrate the active subscriptions in Admin > Subscriptions.',
+                'Remove STRIPE_KEY, STRIPE_SECRET and STRIPE_WEBHOOK_SECRET from the .env file.',
+                'Disable the webhook endpoint in the Stripe dashboard.',
+                'Run php artisan config:clear to apply the changes.',
+            ],
+        ],
+        'google' => [
+            'name' => 'Google sign-in',
+            'description' => 'Lets people sign in and register with their Google account.',
+            'requirements' => [
+                'google_client_id' => 'OAuth client ID',
+                'google_client_secret' => 'OAuth client secret',
+            ],
+            'activation_steps' => [
+                'In the Google Cloud console, create an OAuth client of type Web application.',
+                'Add /auth/google/callback of your application URL as an authorized redirect URI.',
+                'Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in the .env file.',
+                'Run php artisan config:clear to apply the changes.',
+            ],
+            'deactivation_steps' => [
+                'Remove GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET from the .env file.',
+                'Run php artisan config:clear to apply the changes.',
+                'Optionally delete the OAuth client in the Google Cloud console.',
+                'People who only sign in with Google must reset their password to keep access.',
+            ],
+        ],
+        'mail' => [
+            'name' => 'Email delivery',
+            'description' => 'Sends verification, password reset, invitation and billing emails.',
+            'requirements' => [
+                'mail_mailer' => 'Mail provider other than log or array',
+                'mail_sender' => 'Custom sender address',
+                'mail_host' => 'SMTP host that is not local',
+            ],
+            'activation_steps' => [
+                'Choose a provider (SMTP, Resend, Postmark or SES) and get its credentials.',
+                'Set MAIL_MAILER and the provider credentials, such as MAIL_HOST, MAIL_PORT, MAIL_USERNAME and MAIL_PASSWORD, in the .env file.',
+                'Set MAIL_FROM_ADDRESS to a sender verified with your provider.',
+                'Run php artisan config:clear and send a test from Admin > Email templates.',
+            ],
+            'deactivation_steps' => [
+                'Set MAIL_MAILER=log in the .env file to stop sending real emails.',
+                'Run php artisan config:clear to apply the changes.',
+                'Verification, password reset and invitation emails will no longer reach people.',
+            ],
+        ],
+    ],
 ];
