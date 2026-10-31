@@ -42,7 +42,8 @@ class EmailTemplateController extends Controller
     {
         return response($renderPreview->handle($template, $request->user(), $request->scheme()))
             ->header('Content-Type', 'text/html; charset=UTF-8')
-            ->header('Content-Security-Policy', "default-src 'none'; img-src * data:; style-src 'unsafe-inline'");
+            ->header('X-Frame-Options', 'SAMEORIGIN')
+            ->header('Content-Security-Policy', "default-src 'none'; img-src * data:; style-src 'unsafe-inline'; frame-ancestors 'self'");
     }
 
     public function sendTest(SendTestEmailTemplateRequest $request, EmailTemplate $template, SendEmailTemplateTestAction $sendTest): RedirectResponse

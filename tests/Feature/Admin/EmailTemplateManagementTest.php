@@ -79,6 +79,21 @@ test('admins can preview every template in both color schemes', function (EmailT
     }
 });
 
+test('only the preview can be embedded in a frame, and only by the same origin', function () {
+    $admin = User::factory()->admin()->create();
+
+    $this->actingAs($admin)
+        ->get(route('admin.email-templates.preview', 'team-invitation'))
+        ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+
+    expect($this->actingAs($admin)->get(route('admin.email-templates.preview', 'team-invitation'))->headers->get('Content-Security-Policy'))
+        ->toContain("frame-ancestors 'self'");
+
+    $this->actingAs($admin)
+        ->get(route('admin.email-templates.show', 'team-invitation'))
+        ->assertHeader('X-Frame-Options', 'DENY');
+});
+
 test('the preview defaults to the light scheme and validates it', function () {
     $admin = User::factory()->admin()->create();
 

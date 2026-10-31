@@ -22,15 +22,19 @@ class SecurityHeaders
 
         $response = $next($request);
 
-        $response->headers->add([
+        foreach ([
             'X-Content-Type-Options' => 'nosniff',
             'X-Frame-Options' => 'DENY',
             'Referrer-Policy' => 'strict-origin-when-cross-origin',
             'Permissions-Policy' => 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
             'Cross-Origin-Opener-Policy' => 'same-origin',
-        ]);
+        ] as $header => $value) {
+            if (! $response->headers->has($header)) {
+                $response->headers->set($header, $value);
+            }
+        }
 
-        if (! app()->environment('local')) {
+        if (! app()->environment('local') && ! $response->headers->has('Content-Security-Policy')) {
             $response->headers->set('Content-Security-Policy', $this->contentSecurityPolicy());
         }
 
