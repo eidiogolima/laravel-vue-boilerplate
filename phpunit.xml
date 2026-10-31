@@ -22,6 +22,11 @@
         <env name="APP_LOCALE" value="pt_BR"/>
         <env name="APP_FALLBACK_LOCALE" value="pt_BR"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="STRIPE_KEY" value="pk_test_dummy"/>
+        <env name="STRIPE_SECRET" value="sk_test_dummy"/>
+        <env name="STRIPE_WEBHOOK_SECRET" value="whsec_dummy"/>
+        <env name="STRIPE_PRICE_PRO" value="price_pro_test"/>
+        <env name="STRIPE_PRICE_BUSINESS" value="price_business_test"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
         <env name="CACHE_STORE" value="array"/>

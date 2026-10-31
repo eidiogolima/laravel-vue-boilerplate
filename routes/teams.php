@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Billing\BillingController;
+use App\Http\Controllers\Billing\BillingPortalController;
+use App\Http\Controllers\Billing\CheckoutController;
+use App\Http\Controllers\Billing\SubscriptionController;
 use App\Http\Controllers\Teams\CurrentTeamController;
 use App\Http\Controllers\Teams\TeamController;
 use App\Http\Controllers\Teams\TeamInvitationController;
@@ -29,5 +33,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
             Route::post('{team}/invitations', [TeamInvitationController::class, 'store'])->name('invitations.store');
             Route::delete('{team}/invitations/{invitation}', [TeamInvitationController::class, 'destroy'])->name('invitations.destroy');
+
+            Route::prefix('{team}/billing')
+                ->name('billing.')
+                ->group(function () {
+                    Route::get('/', [BillingController::class, 'show'])->name('show');
+                    Route::post('checkout', [CheckoutController::class, 'store'])->name('checkout');
+                    Route::post('portal', [BillingPortalController::class, 'store'])->name('portal');
+                    Route::put('plan', [SubscriptionController::class, 'update'])->name('plan.update');
+                    Route::delete('subscription', [SubscriptionController::class, 'destroy'])->name('subscription.destroy');
+                    Route::post('subscription/resume', [SubscriptionController::class, 'resume'])->name('subscription.resume');
+                });
         });
 });

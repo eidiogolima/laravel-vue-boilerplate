@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Teams;
 
+use App\Actions\Billing\CanTeamAddMemberAction;
 use App\Enums\TeamRole;
 use App\Models\Team;
 use App\Models\User;
@@ -34,6 +35,7 @@ class StoreTeamInvitationRequest extends FormRequest
                 'email',
                 'max:255',
                 $this->ensureEmailIsNotAMember(),
+                $this->ensureTeamHasRoomForAnotherMember(),
                 Rule::unique('team_invitations', 'email')->where('team_id', $this->team()->id),
             ],
             'role' => ['required', Rule::in(TeamRole::assignableValues())],
@@ -59,6 +61,18 @@ class StoreTeamInvitationRequest extends FormRequest
     protected function prepareForValidation(): void
     {
         $this->merge(['email' => $this->email()]);
+    }
+
+    /**
+     * @return Closure(string, mixed, Closure(string): void): void
+     */
+    private function ensureTeamHasRoomForAnotherMember(): Closure
+    {
+        return function (string $attribute, mixed $value, Closure $fail): void {
+            if (! app(CanTeamAddMemberAction::class)->handle($this->team())) {
+                $fail(__('errors.billing.member_limit_reached'));
+            }
+        };
     }
 
     /**

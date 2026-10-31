@@ -22,4 +22,9 @@ return [
         'invitation_expired' => 'Esta invitación ha expirado.',
         'invitation_email_mismatch' => 'Esta invitación fue enviada a otra dirección de correo.',
     ],
+    'billing' => [
+        'plan_not_available' => 'Este plan no se puede seleccionar ahora.',
+        'too_many_members' => 'Este plan permite hasta :limit miembros. Elimina miembros antes de cambiar.',
+        'member_limit_reached' => 'Tu plan alcanzó el límite de miembros. Mejora el plan para invitar a más personas.',
+    ],
 ];

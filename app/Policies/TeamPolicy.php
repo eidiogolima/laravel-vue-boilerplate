@@ -61,6 +61,16 @@ class TeamPolicy
             || ($authenticatedUserRole === TeamRole::Admin && $memberRole === TeamRole::Member);
     }
 
+    public function viewBilling(User $authenticatedUser, Team $team): bool
+    {
+        return $this->canManageMembers($authenticatedUser, $team);
+    }
+
+    public function manageBilling(User $authenticatedUser, Team $team): bool
+    {
+        return $team->roleOf($authenticatedUser) === TeamRole::Owner;
+    }
+
     private function canManageMembers(User $authenticatedUser, Team $team): bool
     {
         return $team->roleOf($authenticatedUser)?->canManageMembers() ?? false;

@@ -52,9 +52,29 @@ return [
             'name' => 'Email verification',
             'description' => 'Sent to confirm the email address of a new account.',
         ],
+        'payment_failed' => [
+            'name' => 'Payment failed',
+            'description' => 'Sent to the team owner when a subscription payment fails.',
+        ],
         'reset_password' => [
             'name' => 'Password reset',
             'description' => 'Sent when a user asks to reset their password.',
+        ],
+    ],
+    'billing' => [
+        'plan_changed' => 'Plan changed.',
+        'subscription_cancelled' => 'Subscription cancelled. You keep access until the end of the billing period.',
+        'subscription_resumed' => 'Subscription resumed.',
+        'plans' => [
+            'free' => ['name' => 'Free', 'description' => 'For trying the platform with a small team.'],
+            'pro' => ['name' => 'Pro', 'description' => 'For growing teams that need more room.'],
+            'business' => ['name' => 'Business', 'description' => 'For large teams with no member limit.'],
+        ],
+        'payment_failed_mail' => [
+            'subject' => 'Payment failed for :team',
+            'line' => 'We could not process the latest payment for the :team subscription. Update your payment method to keep your plan active.',
+            'action' => 'Update payment method',
+            'outro' => 'If you already fixed this, you can ignore this email.',
         ],
     ],
 ];

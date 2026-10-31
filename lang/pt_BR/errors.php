@@ -22,4 +22,9 @@ return [
         'invitation_expired' => 'Este convite expirou.',
         'invitation_email_mismatch' => 'Este convite foi enviado para outro endereço de e-mail.',
     ],
+    'billing' => [
+        'plan_not_available' => 'Este plano não pode ser selecionado agora.',
+        'too_many_members' => 'Este plano permite até :limit membros. Remova membros antes de trocar.',
+        'member_limit_reached' => 'Seu plano atingiu o limite de membros. Faça upgrade para convidar mais pessoas.',
+    ],
 ];

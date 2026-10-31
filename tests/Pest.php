@@ -2,7 +2,11 @@
 
 declare(strict_types=1);
 
+use App\Enums\BillingPlan;
+use App\Models\Team;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
+use Laravel\Cashier\Subscription;
 use Tests\TestCase;
 
 /*
@@ -49,4 +53,19 @@ expect()->extend('toBeOne', function () {
 function something()
 {
     // ..
+}
+
+/**
+ * @param  array<string, mixed>  $attributes
+ */
+function subscribeTeamToPlan(Team $team, BillingPlan $plan, array $attributes = []): Subscription
+{
+    return $team->subscriptions()->create([
+        'type' => config('billing.subscription_type'),
+        'stripe_id' => 'sub_'.Str::random(14),
+        'stripe_status' => 'active',
+        'stripe_price' => $plan->priceId(),
+        'quantity' => 1,
+        ...$attributes,
+    ]);
 }

@@ -9,6 +9,7 @@ enum EmailTemplate: string
     case TeamInvitation = 'team-invitation';
     case VerifyEmail = 'verify-email';
     case ResetPassword = 'reset-password';
+    case PaymentFailed = 'payment-failed';
 
     public function translationKey(): string
     {

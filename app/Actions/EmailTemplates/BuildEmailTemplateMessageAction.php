@@ -9,6 +9,7 @@ use App\Enums\TeamRole;
 use App\Models\Team;
 use App\Models\TeamInvitation;
 use App\Models\User;
+use App\Notifications\PaymentFailedNotification;
 use App\Notifications\TeamInvitationNotification;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
@@ -23,7 +24,13 @@ class BuildEmailTemplateMessageAction
             EmailTemplate::TeamInvitation => (new TeamInvitationNotification($this->sampleInvitation($recipient)))->toMail($recipient),
             EmailTemplate::VerifyEmail => (new VerifyEmail)->toMail($recipient),
             EmailTemplate::ResetPassword => (new ResetPassword(Str::random(64)))->toMail($recipient),
+            EmailTemplate::PaymentFailed => (new PaymentFailedNotification($this->sampleTeam()))->toMail($recipient),
         };
+    }
+
+    private function sampleTeam(): Team
+    {
+        return (new Team(['name' => config('app.name')]))->forceFill(['id' => 1]);
     }
 
     private function sampleInvitation(User $recipient): TeamInvitation
@@ -35,7 +42,7 @@ class BuildEmailTemplateMessageAction
         ]);
 
         return $invitation
-            ->setRelation('team', new Team(['name' => config('app.name')]))
+            ->setRelation('team', $this->sampleTeam())
             ->setRelation('inviter', $recipient);
     }
 }
