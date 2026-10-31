@@ -42,4 +42,19 @@ return [
             'outro' => 'Si no esperabas esta invitación, puedes ignorar este correo.',
         ],
     ],
+    'email_templates' => [
+        'test_sent' => 'Correo de prueba enviado a :email.',
+        'team_invitation' => [
+            'name' => 'Invitación a un equipo',
+            'description' => 'Se envía cuando alguien es invitado a unirse a un equipo.',
+        ],
+        'verify_email' => [
+            'name' => 'Verificación de correo',
+            'description' => 'Se envía para confirmar el correo de una cuenta nueva.',
+        ],
+        'reset_password' => [
+            'name' => 'Restablecimiento de contraseña',
+            'description' => 'Se envía cuando un usuario solicita restablecer su contraseña.',
+        ],
+    ],
 ];

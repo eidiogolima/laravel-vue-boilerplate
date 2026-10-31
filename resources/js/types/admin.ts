@@ -41,3 +41,12 @@ export type UserFilters = {
     search: string;
     role: UserRole | '';
 };
+
+export type EmailTemplate = {
+    value: string;
+    name: string;
+    description: string;
+    subject: string;
+};
+
+export type EmailPreviewScheme = 'light' | 'dark';

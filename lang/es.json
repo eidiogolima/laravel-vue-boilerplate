@@ -436,5 +436,17 @@
     "Teams": "Equipos",
     "Teams you belong to and the one you are working on.": "Equipos a los que perteneces y en el que estás trabajando.",
     "These people were invited and have not joined the team yet.": "Estas personas fueron invitadas y aún no se han unido al equipo.",
-    "You do not belong to any team yet.": "Aún no perteneces a ningún equipo."
+    "You do not belong to any team yet.": "Aún no perteneces a ningún equipo.",
+    "Desktop": "Escritorio",
+    "Email preview": "Vista previa del correo",
+    "Email templates": "Plantillas de correo",
+    "Mobile": "Móvil",
+    "No email templates found.": "No se encontraron plantillas de correo.",
+    "Preview": "Vista previa",
+    "Preview and test the emails sent by the platform.": "Previsualiza y prueba los correos enviados por la plataforma.",
+    "Send test email": "Enviar correo de prueba",
+    "Subject": "Asunto",
+    "Template": "Plantilla",
+    "Test emails are sent to :email.": "Los correos de prueba se envían a :email.",
+    "To": "Para"
 }

@@ -1,8 +1,17 @@
 import { usePage } from '@inertiajs/vue3';
-import { Bell, Blocks, Bug, LayoutGrid, Users, UsersRound } from '@lucide/vue';
+import {
+    Bell,
+    Blocks,
+    Bug,
+    LayoutGrid,
+    Mail,
+    Users,
+    UsersRound,
+} from '@lucide/vue';
 import type { ComputedRef } from 'vue';
 import { computed } from 'vue';
 import { components, dashboard } from '@/routes';
+import { index as emailTemplatesIndex } from '@/routes/admin/email-templates';
 import { index as errorLogsIndex } from '@/routes/admin/error-logs';
 import { index as usersIndex } from '@/routes/admin/users';
 import { index as notificationsIndex } from '@/routes/notifications';
@@ -30,6 +39,7 @@ export function useAdminNavigation(): ComputedRef<NavItem[]> {
 
     return computed(() => [
         { title: 'Users', href: usersIndex(), icon: Users },
+        { title: 'Email templates', href: emailTemplatesIndex(), icon: Mail },
         {
             title: 'Error logs',
             href: errorLogsIndex(),

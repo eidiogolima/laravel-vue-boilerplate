@@ -42,4 +42,19 @@ return [
             'outro' => 'If you did not expect this invitation, you can ignore this email.',
         ],
     ],
+    'email_templates' => [
+        'test_sent' => 'Test email sent to :email.',
+        'team_invitation' => [
+            'name' => 'Team invitation',
+            'description' => 'Sent when someone is invited to join a team.',
+        ],
+        'verify_email' => [
+            'name' => 'Email verification',
+            'description' => 'Sent to confirm the email address of a new account.',
+        ],
+        'reset_password' => [
+            'name' => 'Password reset',
+            'description' => 'Sent when a user asks to reset their password.',
+        ],
+    ],
 ];

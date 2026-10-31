@@ -42,4 +42,19 @@ return [
             'outro' => 'Se você não esperava este convite, ignore este e-mail.',
         ],
     ],
+    'email_templates' => [
+        'test_sent' => 'E-mail de teste enviado para :email.',
+        'team_invitation' => [
+            'name' => 'Convite para um time',
+            'description' => 'Enviado quando alguém é convidado para entrar em um time.',
+        ],
+        'verify_email' => [
+            'name' => 'Verificação de e-mail',
+            'description' => 'Enviado para confirmar o e-mail de uma conta nova.',
+        ],
+        'reset_password' => [
+            'name' => 'Redefinição de senha',
+            'description' => 'Enviado quando um usuário solicita redefinir a senha.',
+        ],
+    ],
 ];

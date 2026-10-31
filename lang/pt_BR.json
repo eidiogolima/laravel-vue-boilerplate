@@ -575,5 +575,17 @@
     "Teams": "Times",
     "Teams you belong to and the one you are working on.": "Times dos quais você faz parte e aquele em que está trabalhando.",
     "These people were invited and have not joined the team yet.": "Estas pessoas foram convidadas e ainda não entraram no time.",
-    "You do not belong to any team yet.": "Você ainda não faz parte de nenhum time."
+    "You do not belong to any team yet.": "Você ainda não faz parte de nenhum time.",
+    "Desktop": "Desktop",
+    "Email preview": "Pré-visualização do e-mail",
+    "Email templates": "Templates de e-mail",
+    "Mobile": "Mobile",
+    "No email templates found.": "Nenhum template de e-mail encontrado.",
+    "Preview": "Pré-visualizar",
+    "Preview and test the emails sent by the platform.": "Visualize e teste os e-mails enviados pela plataforma.",
+    "Send test email": "Enviar e-mail de teste",
+    "Subject": "Assunto",
+    "Template": "Template",
+    "Test emails are sent to :email.": "Os e-mails de teste são enviados para :email.",
+    "To": "Para"
 }
