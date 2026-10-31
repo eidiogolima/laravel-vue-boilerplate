@@ -23,4 +23,23 @@ return [
             ],
         ],
     ],
+    'team' => [
+        'personal_name' => 'Equipo de :name',
+        'created' => 'Equipo creado.',
+        'updated' => 'Equipo actualizado.',
+        'deleted' => 'Equipo eliminado.',
+        'switched' => 'Cambiaste a :team.',
+        'left' => 'Saliste del equipo.',
+        'member_role_updated' => 'Rol del miembro actualizado.',
+        'member_removed' => 'Miembro eliminado del equipo.',
+        'invitation_sent' => 'Invitación enviada a :email.',
+        'invitation_cancelled' => 'Invitación cancelada.',
+        'invitation_accepted' => 'Te uniste a :team.',
+        'invitation_mail' => [
+            'subject' => 'Te invitaron a unirte a :team',
+            'line' => ':inviter te invitó a unirte al equipo :team.',
+            'action' => 'Aceptar invitación',
+            'outro' => 'Si no esperabas esta invitación, puedes ignorar este correo.',
+        ],
+    ],
 ];

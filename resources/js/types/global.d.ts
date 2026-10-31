@@ -2,6 +2,7 @@ import type { Directive } from 'vue';
 import type { PaginatedResource } from '@/types/admin';
 import type { Auth } from '@/types/auth';
 import type { AppNotification } from '@/types/notification';
+import type { TeamSummary } from '@/types/team';
 import type { LocaleOption } from '@/types/ui';
 
 // Extend ImportMeta interface for Vite...
@@ -24,6 +25,7 @@ declare module '@inertiajs/core' {
             locale: string;
             locales: LocaleOption[];
             auth: Auth;
+            currentTeam: TeamSummary | null;
             unreadNotificationsCount: number;
             openErrorLogsCount: number;
             recentNotifications?: PaginatedResource<AppNotification> | null;

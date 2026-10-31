@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Auth;
 
+use App\Actions\Teams\CreatePersonalTeamAction;
 use App\Models\User;
 use Illuminate\Support\Str;
 use Laravel\Socialite\AbstractUser;
@@ -11,6 +12,8 @@ use Laravel\Socialite\Contracts\User as GoogleUser;
 
 class FindOrCreateUserFromGoogleAction
 {
+    public function __construct(private readonly CreatePersonalTeamAction $createPersonalTeam) {}
+
     public function handle(GoogleUser $googleUser): ?User
     {
         if (! $this->hasVerifiedEmail($googleUser)) {
@@ -29,11 +32,17 @@ class FindOrCreateUserFromGoogleAction
             $user->password = Str::password(32);
         }
 
+        $isNewUser = ! $user->exists;
+
         $user->forceFill([
             'google_id' => $googleUser->getId(),
             'avatar' => $googleUser->getAvatar() ?? $user->avatar,
             'email_verified_at' => $user->email_verified_at ?? now(),
         ])->save();
+
+        if ($isNewUser) {
+            $this->createPersonalTeam->handle($user);
+        }
 
         return $user;
     }

@@ -1,11 +1,12 @@
 import { usePage } from '@inertiajs/vue3';
-import { Bell, Blocks, Bug, LayoutGrid, Users } from '@lucide/vue';
+import { Bell, Blocks, Bug, LayoutGrid, Users, UsersRound } from '@lucide/vue';
 import type { ComputedRef } from 'vue';
 import { computed } from 'vue';
 import { components, dashboard } from '@/routes';
 import { index as errorLogsIndex } from '@/routes/admin/error-logs';
 import { index as usersIndex } from '@/routes/admin/users';
 import { index as notificationsIndex } from '@/routes/notifications';
+import { index as teamsIndex } from '@/routes/teams';
 import type { NavItem } from '@/types';
 
 export function useMainNavigation(): ComputedRef<NavItem[]> {
@@ -13,6 +14,7 @@ export function useMainNavigation(): ComputedRef<NavItem[]> {
 
     return computed(() => [
         { title: 'Dashboard', href: dashboard(), icon: LayoutGrid },
+        { title: 'Teams', href: teamsIndex(), icon: UsersRound },
         { title: 'Components', href: components(), icon: Blocks },
         {
             title: 'Notifications',

@@ -17,4 +17,9 @@ return [
     'notifications' => [
         'invalid_level' => 'Invalid alert level. Use one of: :levels.',
     ],
+    'team' => [
+        'member_already_exists' => 'This user already belongs to the team.',
+        'invitation_expired' => 'This invitation has expired.',
+        'invitation_email_mismatch' => 'This invitation was sent to a different email address.',
+    ],
 ];

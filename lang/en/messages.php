@@ -23,4 +23,23 @@ return [
             ],
         ],
     ],
+    'team' => [
+        'personal_name' => ":name's Team",
+        'created' => 'Team created.',
+        'updated' => 'Team updated.',
+        'deleted' => 'Team deleted.',
+        'switched' => 'Switched to :team.',
+        'left' => 'You left the team.',
+        'member_role_updated' => 'Member role updated.',
+        'member_removed' => 'Member removed from the team.',
+        'invitation_sent' => 'Invitation sent to :email.',
+        'invitation_cancelled' => 'Invitation cancelled.',
+        'invitation_accepted' => 'You joined :team.',
+        'invitation_mail' => [
+            'subject' => 'You have been invited to join :team',
+            'line' => ':inviter invited you to join the :team team.',
+            'action' => 'Accept invitation',
+            'outro' => 'If you did not expect this invitation, you can ignore this email.',
+        ],
+    ],
 ];

@@ -17,4 +17,9 @@ return [
     'notifications' => [
         'invalid_level' => 'Nível de alerta inválido. Use um destes: :levels.',
     ],
+    'team' => [
+        'member_already_exists' => 'Este usuário já faz parte do time.',
+        'invitation_expired' => 'Este convite expirou.',
+        'invitation_email_mismatch' => 'Este convite foi enviado para outro endereço de e-mail.',
+    ],
 ];

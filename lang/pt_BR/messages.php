@@ -23,4 +23,23 @@ return [
             ],
         ],
     ],
+    'team' => [
+        'personal_name' => 'Time de :name',
+        'created' => 'Time criado.',
+        'updated' => 'Time atualizado.',
+        'deleted' => 'Time excluído.',
+        'switched' => 'Você mudou para :team.',
+        'left' => 'Você saiu do time.',
+        'member_role_updated' => 'Papel do membro atualizado.',
+        'member_removed' => 'Membro removido do time.',
+        'invitation_sent' => 'Convite enviado para :email.',
+        'invitation_cancelled' => 'Convite cancelado.',
+        'invitation_accepted' => 'Você entrou em :team.',
+        'invitation_mail' => [
+            'subject' => 'Você foi convidado para entrar em :team',
+            'line' => ':inviter convidou você para o time :team.',
+            'action' => 'Aceitar convite',
+            'outro' => 'Se você não esperava este convite, ignore este e-mail.',
+        ],
+    ],
 ];

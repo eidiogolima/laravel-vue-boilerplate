@@ -9,6 +9,7 @@ use App\Actions\Notifications\CountUnreadNotificationsAction;
 use App\Actions\Notifications\ListUserNotificationsAction;
 use App\Enums\SupportedLocale;
 use App\Http\Resources\NotificationResource;
+use App\Http\Resources\TeamSummaryResource;
 use App\Models\ErrorLog;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -59,6 +60,9 @@ class HandleInertiaRequests extends Middleware
                     'accessAdminPanel' => $request->user()?->can('viewAny', User::class) ?? false,
                 ],
             ],
+            'currentTeam' => fn (): ?array => $request->user()?->currentTeam
+                ? TeamSummaryResource::make($request->user()->currentTeam)->resolve($request)
+                : null,
             'unreadNotificationsCount' => fn (): int => $request->user()
                 ? app(CountUnreadNotificationsAction::class)->handle($request->user())
                 : 0,
