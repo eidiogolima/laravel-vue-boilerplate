@@ -65,16 +65,22 @@ return [
         'plan_changed' => 'Plan cambiado.',
         'subscription_cancelled' => 'Suscripción cancelada. Mantienes el acceso hasta el final del período de facturación.',
         'subscription_resumed' => 'Suscripción reanudada.',
-        'plans' => [
-            'free' => ['name' => 'Gratis', 'description' => 'Para probar la plataforma con un equipo pequeño.'],
-            'pro' => ['name' => 'Pro', 'description' => 'Para equipos en crecimiento que necesitan más espacio.'],
-            'business' => ['name' => 'Business', 'description' => 'Para equipos grandes sin límite de miembros.'],
-        ],
         'payment_failed_mail' => [
             'subject' => 'Falló el pago de :team',
             'line' => 'No pudimos procesar el último pago de la suscripción de :team. Actualiza tu método de pago para mantener tu plan activo.',
             'action' => 'Actualizar método de pago',
             'outro' => 'Si ya lo solucionaste, puedes ignorar este correo.',
         ],
+    ],
+    'plans' => [
+        'created' => 'Plan creado.',
+        'updated' => 'Plan actualizado.',
+        'deleted' => 'Plan eliminado.',
+        'default_changed' => 'Plan predeterminado cambiado.',
+    ],
+    'subscriptions' => [
+        'cancelled' => 'Suscripción cancelada.',
+        'resumed' => 'Suscripción reanudada.',
+        'plan_changed' => 'Plan de la suscripción cambiado.',
     ],
 ];

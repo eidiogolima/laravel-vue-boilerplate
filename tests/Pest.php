@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Enums\BillingPlan;
+use App\Models\Plan;
 use App\Models\Team;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
@@ -58,14 +58,23 @@ function something()
 /**
  * @param  array<string, mixed>  $attributes
  */
-function subscribeTeamToPlan(Team $team, BillingPlan $plan, array $attributes = []): Subscription
+function subscribeTeamToPlan(Team $team, Plan $plan, array $attributes = []): Subscription
 {
-    return $team->subscriptions()->create([
+    $subscription = $team->subscriptions()->create([
         'type' => config('billing.subscription_type'),
         'stripe_id' => 'sub_'.Str::random(14),
         'stripe_status' => 'active',
-        'stripe_price' => $plan->priceId(),
+        'stripe_price' => $plan->stripe_price_id,
         'quantity' => 1,
         ...$attributes,
     ]);
+
+    $subscription->items()->create([
+        'stripe_id' => 'si_'.Str::random(14),
+        'stripe_product' => $plan->stripe_product_id,
+        'stripe_price' => $plan->stripe_price_id,
+        'quantity' => 1,
+    ]);
+
+    return $subscription;
 }

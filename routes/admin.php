@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Admin\EmailTemplateController;
 use App\Http\Controllers\Admin\ErrorLogController;
+use App\Http\Controllers\Admin\PlanController;
+use App\Http\Controllers\Admin\SubscriptionController;
 use App\Http\Controllers\Admin\UserController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
@@ -15,6 +17,19 @@ Route::middleware(['auth', 'verified', 'can:viewAny,'.User::class])
         Route::redirect('/', '/admin/users')->name('dashboard');
 
         Route::resource('users', UserController::class)->except('show');
+
+        Route::resource('plans', PlanController::class)->except('show');
+        Route::patch('plans/{plan}/default', [PlanController::class, 'setDefault'])->name('plans.default');
+
+        Route::controller(SubscriptionController::class)
+            ->prefix('subscriptions')
+            ->name('subscriptions.')
+            ->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::patch('{subscription}/cancel', 'cancel')->name('cancel');
+                Route::patch('{subscription}/resume', 'resume')->name('resume');
+                Route::put('{subscription}/plan', 'update')->name('plan.update');
+            });
 
         Route::controller(EmailTemplateController::class)
             ->prefix('email-templates')

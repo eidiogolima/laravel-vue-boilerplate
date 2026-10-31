@@ -17,18 +17,18 @@ import {
 import { Spinner } from '@/components/ui/spinner';
 import { formatCurrency } from '@/lib/formatters';
 import { trans } from '@/lib/translation';
-import type { BillingPlan, BillingPlanValue, Team } from '@/types';
+import type { Plan, Team } from '@/types';
 
 const props = defineProps<{
-    plan: BillingPlan;
+    plan: Plan;
     team: Team;
-    currentPlan: BillingPlanValue;
+    currentPlanId: number;
+    isSubscribed: boolean;
     canManageBilling: boolean;
 }>();
 
-const isCurrent = props.plan.value === props.currentPlan;
-const isSubscribed = props.currentPlan !== 'free';
-const action = isSubscribed
+const isCurrent = props.plan.id === props.currentPlanId;
+const action = props.isSubscribed
     ? SubscriptionController.update.form(props.team.id)
     : CheckoutController.store.form(props.team.id);
 </script>
@@ -42,7 +42,9 @@ const action = isSubscribed
                     {{ trans('Current plan') }}
                 </Badge>
             </CardTitle>
-            <CardDescription>{{ plan.description }}</CardDescription>
+            <CardDescription v-if="plan.description">{{
+                plan.description
+            }}</CardDescription>
         </CardHeader>
         <CardContent class="flex flex-col gap-4">
             <p class="text-3xl font-semibold tabular-nums">
@@ -68,11 +70,11 @@ const action = isSubscribed
                 v-slot="{ errors, processing }"
                 class="flex w-full flex-col gap-2"
             >
-                <input type="hidden" name="plan" :value="plan.value" />
+                <input type="hidden" name="plan_id" :value="plan.id" />
                 <Button
                     type="submit"
                     :disabled="processing"
-                    :data-test="`select-plan-${plan.value}`"
+                    :data-test="`select-plan-${plan.id}`"
                 >
                     <Spinner v-if="processing" />
                     {{
@@ -81,7 +83,7 @@ const action = isSubscribed
                             : trans('Subscribe')
                     }}
                 </Button>
-                <InputError :message="errors.plan" />
+                <InputError :message="errors.plan_id" />
             </Form>
         </CardFooter>
     </Card>

@@ -14,11 +14,11 @@ import {
 import { Spinner } from '@/components/ui/spinner';
 import { formatLongDate } from '@/lib/formatters';
 import { trans } from '@/lib/translation';
-import type { BillingPlan, BillingSubscription, Team } from '@/types';
+import type { BillingSubscription, Plan, Team } from '@/types';
 
 defineProps<{
     team: Team;
-    plan: BillingPlan;
+    plan: Plan;
     subscription: BillingSubscription | null;
     hasStripeCustomer: boolean;
 }>();

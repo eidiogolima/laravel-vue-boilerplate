@@ -6,11 +6,11 @@ namespace App\Http\Controllers\Billing;
 
 use App\Actions\Billing\ListTeamInvoicesAction;
 use App\Actions\Billing\ResolveTeamPlanAction;
-use App\Enums\BillingPlan;
+use App\Actions\Plans\ListPlansAction;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Billing\ShowBillingRequest;
-use App\Http\Resources\BillingPlanResource;
 use App\Http\Resources\InvoiceResource;
+use App\Http\Resources\PlanResource;
 use App\Http\Resources\TeamResource;
 use App\Models\Team;
 use Inertia\Inertia;
@@ -22,14 +22,15 @@ class BillingController extends Controller
         ShowBillingRequest $request,
         Team $team,
         ResolveTeamPlanAction $resolveTeamPlan,
+        ListPlansAction $listPlans,
         ListTeamInvoicesAction $listTeamInvoices,
     ): Response {
         $subscription = $team->subscription((string) config('billing.subscription_type'));
 
         return Inertia::render('billing/Show', [
             'team' => TeamResource::make($team)->resolve($request),
-            'currentPlan' => $resolveTeamPlan->handle($team)->value,
-            'plans' => BillingPlanResource::collection(BillingPlan::cases())->resolve($request),
+            'currentPlan' => PlanResource::make($resolveTeamPlan->handle($team))->resolve($request),
+            'plans' => PlanResource::collection($listPlans->handle(onlyActive: true, perPage: 12)),
             'subscription' => $subscription === null ? null : [
                 'on_trial' => $subscription->onTrial(),
                 'on_grace_period' => $subscription->onGracePeriod(),

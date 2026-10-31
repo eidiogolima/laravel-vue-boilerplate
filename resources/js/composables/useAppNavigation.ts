@@ -3,6 +3,8 @@ import {
     Bell,
     Blocks,
     Bug,
+    CreditCard,
+    Layers,
     LayoutGrid,
     Mail,
     Users,
@@ -11,6 +13,8 @@ import {
 import type { ComputedRef } from 'vue';
 import { computed } from 'vue';
 import { components, dashboard } from '@/routes';
+import { index as plansIndex } from '@/routes/admin/plans';
+import { index as subscriptionsIndex } from '@/routes/admin/subscriptions';
 import { index as emailTemplatesIndex } from '@/routes/admin/email-templates';
 import { index as errorLogsIndex } from '@/routes/admin/error-logs';
 import { index as usersIndex } from '@/routes/admin/users';
@@ -39,6 +43,12 @@ export function useAdminNavigation(): ComputedRef<NavItem[]> {
 
     return computed(() => [
         { title: 'Users', href: usersIndex(), icon: Users },
+        { title: 'Plans', href: plansIndex(), icon: Layers },
+        {
+            title: 'Subscriptions',
+            href: subscriptionsIndex(),
+            icon: CreditCard,
+        },
         { title: 'Email templates', href: emailTemplatesIndex(), icon: Mail },
         {
             title: 'Error logs',

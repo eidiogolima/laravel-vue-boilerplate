@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use App\Actions\Teams\AddTeamMemberAction;
-use App\Enums\BillingPlan;
 use App\Enums\TeamRole;
+use App\Models\Plan;
 use App\Models\Team;
 use App\Models\TeamInvitation;
 use App\Models\User;
@@ -58,7 +58,7 @@ test('only owners can manage billing', function (TeamRole $role, string $method,
     [$team, $user] = teamWithRole($role);
 
     $this->actingAs($user)
-        ->{$method}(route($routeName, $team), ['plan' => 'pro'])
+        ->{$method}(route($routeName, $team), ['plan_id' => 1])
         ->assertForbidden();
 })->with([TeamRole::Admin, TeamRole::Member])->with([
     ['post', 'teams.billing.checkout'],
@@ -82,7 +82,9 @@ test('members cannot view billing but owners and admins can', function (TeamRole
 
 test('the billing page shows the plan, the subscription and paginated invoices', function () {
     $team = Team::factory()->create();
-    subscribeTeamToPlan($team, BillingPlan::Pro, ['trial_ends_at' => now()->addDays(5)]);
+    $pro = Plan::factory()->create(['name' => 'Pro']);
+    Plan::factory()->inactive()->create(['name' => 'Hidden']);
+    subscribeTeamToPlan($team, $pro, ['trial_ends_at' => now()->addDays(5)]);
     $this->mock(StripeBillingService::class)
         ->shouldReceive('invoices')
         ->andReturn(new Collection(array_map(fn (int $number): Invoice => fakeInvoice($number), range(1, 12))));
@@ -92,12 +94,12 @@ test('the billing page shows the plan, the subscription and paginated invoices',
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('billing/Show')
-            ->where('currentPlan', 'pro')
+            ->where('currentPlan.id', $pro->id)
             ->where('canManageBilling', true)
             ->where('subscription.on_trial', true)
             ->where('subscription.on_grace_period', false)
-            ->has('plans', 3)
-            ->has('plans.0', fn (Assert $plan) => $plan->hasAll(['value', 'name', 'description', 'monthly_amount', 'member_limit', 'is_paid']))
+            ->has('plans.data', 2)
+            ->has('plans.data.0', fn (Assert $plan) => $plan->hasAll(['id', 'name', 'description', 'monthly_amount', 'member_limit', 'is_paid', 'is_active', 'is_default', 'created_at', 'can_be_deleted']))
             ->where('invoices.meta.total', 12)
             ->where('invoices.meta.per_page', 10)
             ->has('invoices.data', 10)
@@ -119,7 +121,7 @@ test('the billing page shows the free plan for teams without a subscription', fu
         ->get(route('teams.billing.show', $team))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->where('currentPlan', 'free')
+            ->where('currentPlan.is_default', true)
             ->where('subscription', null)
             ->where('hasStripeCustomer', false)
             ->where('invoices.meta.total', 0));
@@ -127,30 +129,41 @@ test('the billing page shows the free plan for teams without a subscription', fu
 
 test('owners are sent to stripe checkout to subscribe', function () {
     $team = Team::factory()->create();
+    $plan = Plan::factory()->create();
     $this->mock(StripeBillingService::class)
         ->shouldReceive('checkoutUrl')
         ->once()
-        ->with(Mockery::on(fn (Team $given): bool => $given->is($team)), BillingPlan::Pro, Mockery::any(), Mockery::any())
+        ->with(Mockery::on(fn (Team $given): bool => $given->is($team)), Mockery::on(fn (Plan $given): bool => $given->is($plan)), Mockery::any(), Mockery::any())
         ->andReturn('https://checkout.test/session');
 
     $this->actingAs($team->owner)
-        ->post(route('teams.billing.checkout', $team), ['plan' => 'pro'])
+        ->post(route('teams.billing.checkout', $team), ['plan_id' => $plan->id])
         ->assertRedirect('https://checkout.test/session');
 });
 
-test('checkout validates the plan and rejects teams that already subscribed', function (string $plan, bool $subscribed) {
+test('checkout validates the plan and rejects teams that already subscribed', function (string $scenario) {
     $this->mock(StripeBillingService::class)->shouldNotReceive('checkoutUrl');
     $team = Team::factory()->create();
-    $subscribed && subscribeTeamToPlan($team, BillingPlan::Pro);
+    $plan = match ($scenario) {
+        'free plan' => Plan::query()->where('is_default', true)->firstOrFail(),
+        'inactive plan' => Plan::factory()->inactive()->create(),
+        'unknown plan' => new Plan(['id' => 9999]),
+        'plan too small' => Plan::factory()->create(['member_limit' => 1]),
+        default => Plan::factory()->create(),
+    };
+
+    if ($scenario === 'plan too small') {
+        app(AddTeamMemberAction::class)->handle($team, User::factory()->create(), TeamRole::Member);
+    }
+
+    if ($scenario === 'already subscribed') {
+        subscribeTeamToPlan($team, Plan::factory()->create());
+    }
 
     $this->actingAs($team->owner)
-        ->post(route('teams.billing.checkout', $team), ['plan' => $plan])
-        ->assertSessionHasErrors('plan');
-})->with([
-    'free plan' => ['free', false],
-    'unknown plan' => ['enterprise', false],
-    'already subscribed' => ['business', true],
-]);
+        ->post(route('teams.billing.checkout', $team), ['plan_id' => $plan->id])
+        ->assertSessionHasErrors('plan_id');
+})->with(['free plan', 'inactive plan', 'unknown plan', 'plan too small', 'already subscribed']);
 
 test('owners can open the billing portal', function () {
     $team = Team::factory()->create();
@@ -166,34 +179,37 @@ test('owners can open the billing portal', function () {
 
 test('owners can change the plan of an active subscription', function () {
     $team = Team::factory()->create();
-    subscribeTeamToPlan($team, BillingPlan::Pro);
+    subscribeTeamToPlan($team, Plan::factory()->create());
+    $business = Plan::factory()->unlimited()->create();
     $this->mock(StripeBillingService::class)
         ->shouldReceive('swap')
         ->once()
-        ->with(Mockery::on(fn (Team $given): bool => $given->is($team)), BillingPlan::Business);
+        ->with(Mockery::on(fn (Team $given): bool => $given->is($team)), Mockery::on(fn (Plan $given): bool => $given->is($business)));
 
     $this->actingAs($team->owner)
-        ->put(route('teams.billing.plan.update', $team), ['plan' => 'business'])
+        ->put(route('teams.billing.plan.update', $team), ['plan_id' => $business->id])
         ->assertRedirect();
 });
 
 test('plan changes are rejected without a subscription, to the same plan or when the team has too many members', function (string $scenario) {
     $this->mock(StripeBillingService::class)->shouldNotReceive('swap');
     $team = Team::factory()->create();
+    $current = Plan::factory()->create();
+    $target = Plan::factory()->create(['member_limit' => 2]);
 
     if ($scenario !== 'no subscription') {
-        subscribeTeamToPlan($team, BillingPlan::Business);
+        subscribeTeamToPlan($team, $current);
     }
 
     if ($scenario === 'too many members') {
-        foreach (range(1, 11) as $ignored) {
+        foreach (range(1, 2) as $ignored) {
             app(AddTeamMemberAction::class)->handle($team, User::factory()->create(), TeamRole::Member);
         }
     }
 
     $this->actingAs($team->owner)
-        ->put(route('teams.billing.plan.update', $team), ['plan' => $scenario === 'same plan' ? 'business' : 'pro'])
-        ->assertSessionHasErrors('plan');
+        ->put(route('teams.billing.plan.update', $team), ['plan_id' => $scenario === 'same plan' ? $current->id : $target->id])
+        ->assertSessionHasErrors('plan_id');
 })->with(['no subscription', 'same plan', 'too many members']);
 
 test('owners can cancel and resume a subscription', function () {
@@ -222,7 +238,7 @@ test('invitations are blocked once the plan member limit is reached', function (
 test('invitations are allowed on a plan with more room', function () {
     Notification::fake();
     $team = Team::factory()->create();
-    subscribeTeamToPlan($team, BillingPlan::Pro);
+    subscribeTeamToPlan($team, Plan::factory()->create(['member_limit' => 10]));
     foreach (range(1, 4) as $ignored) {
         app(AddTeamMemberAction::class)->handle($team, User::factory()->create(), TeamRole::Member);
     }

@@ -12,7 +12,7 @@ class CanTeamAddMemberAction
 
     public function handle(Team $team): bool
     {
-        $limit = $this->resolveTeamPlan->handle($team)->memberLimit();
+        $limit = $this->resolveTeamPlan->handle($team)->member_limit;
 
         if ($limit === null) {
             return true;

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 use App\Actions\Billing\CanTeamAddMemberAction;
 use App\Actions\Teams\AddTeamMemberAction;
-use App\Enums\BillingPlan;
 use App\Enums\TeamRole;
+use App\Models\Plan;
 use App\Models\Team;
 use App\Models\TeamInvitation;
 use App\Models\User;
@@ -35,7 +35,7 @@ it('ignores expired invitations', function () {
 
 it('has no limit on the business plan', function () {
     $team = Team::factory()->create();
-    subscribeTeamToPlan($team, BillingPlan::Business);
+    subscribeTeamToPlan($team, Plan::factory()->unlimited()->create());
     TeamInvitation::factory()->count(20)->create(['team_id' => $team->id]);
 
     expect(app(CanTeamAddMemberAction::class)->handle($team))->toBeTrue();

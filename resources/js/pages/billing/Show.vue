@@ -9,11 +9,10 @@ import PageContainer from '@/components/PageContainer.vue';
 import { trans } from '@/lib/translation';
 import { index } from '@/routes/teams';
 import type {
-    BillingPlan,
-    BillingPlanValue,
     BillingSubscription,
     Invoice,
     PaginatedResource,
+    Plan,
     Team,
 } from '@/types';
 
@@ -25,17 +24,15 @@ defineOptions({
 
 const props = defineProps<{
     team: Team;
-    currentPlan: BillingPlanValue;
-    plans: BillingPlan[];
+    currentPlan: Plan;
+    plans: PaginatedResource<Plan>;
     subscription: BillingSubscription | null;
     canManageBilling: boolean;
     hasStripeCustomer: boolean;
     invoices: PaginatedResource<Invoice>;
 }>();
 
-const activePlan = computed(() =>
-    props.plans.find((plan) => plan.value === props.currentPlan)!,
-);
+const isSubscribed = computed(() => !props.currentPlan.is_default);
 </script>
 
 <template>
@@ -53,18 +50,19 @@ const activePlan = computed(() =>
 
         <SubscriptionCard
             :team="team"
-            :plan="activePlan"
+            :plan="currentPlan"
             :subscription="subscription"
             :has-stripe-customer="hasStripeCustomer && canManageBilling"
         />
 
         <div class="grid gap-4 md:grid-cols-3">
             <PlanCard
-                v-for="plan in plans"
-                :key="plan.value"
+                v-for="plan in plans.data"
+                :key="plan.id"
                 :plan="plan"
                 :team="team"
-                :current-plan="currentPlan"
+                :current-plan-id="currentPlan.id"
+                :is-subscribed="isSubscribed"
                 :can-manage-billing="canManageBilling"
             />
         </div>

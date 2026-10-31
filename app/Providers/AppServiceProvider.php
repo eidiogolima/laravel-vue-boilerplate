@@ -7,6 +7,7 @@ namespace App\Providers;
 use App\Enums\EmailTemplate;
 use App\Models\Team;
 use App\Policies\EmailTemplatePolicy;
+use App\Policies\SubscriptionPolicy;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -14,6 +15,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Laravel\Cashier\Cashier;
+use Laravel\Cashier\Subscription;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -35,6 +37,7 @@ class AppServiceProvider extends ServiceProvider
         Cashier::useCustomerModel(Team::class);
 
         Gate::policy(EmailTemplate::class, EmailTemplatePolicy::class);
+        Gate::policy(Subscription::class, SubscriptionPolicy::class);
     }
 
     /**

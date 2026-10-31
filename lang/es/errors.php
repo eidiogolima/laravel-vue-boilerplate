@@ -27,4 +27,7 @@ return [
         'too_many_members' => 'Este plan permite hasta :limit miembros. Elimina miembros antes de cambiar.',
         'member_limit_reached' => 'Tu plan alcanzó el límite de miembros. Mejora el plan para invitar a más personas.',
     ],
+    'plans' => [
+        'has_subscribers' => 'Este plan tiene suscriptores. Desactívalo en lugar de eliminarlo.',
+    ],
 ];

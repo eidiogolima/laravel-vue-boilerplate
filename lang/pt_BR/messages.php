@@ -65,16 +65,22 @@ return [
         'plan_changed' => 'Plano alterado.',
         'subscription_cancelled' => 'Assinatura cancelada. Você mantém o acesso até o fim do período de cobrança.',
         'subscription_resumed' => 'Assinatura retomada.',
-        'plans' => [
-            'free' => ['name' => 'Grátis', 'description' => 'Para testar a plataforma com um time pequeno.'],
-            'pro' => ['name' => 'Pro', 'description' => 'Para times em crescimento que precisam de mais espaço.'],
-            'business' => ['name' => 'Business', 'description' => 'Para times grandes, sem limite de membros.'],
-        ],
         'payment_failed_mail' => [
             'subject' => 'Falha no pagamento de :team',
             'line' => 'Não conseguimos processar o último pagamento da assinatura de :team. Atualize a forma de pagamento para manter seu plano ativo.',
             'action' => 'Atualizar forma de pagamento',
             'outro' => 'Se você já resolveu isso, ignore este e-mail.',
         ],
+    ],
+    'plans' => [
+        'created' => 'Plano criado.',
+        'updated' => 'Plano atualizado.',
+        'deleted' => 'Plano excluído.',
+        'default_changed' => 'Plano padrão alterado.',
+    ],
+    'subscriptions' => [
+        'cancelled' => 'Assinatura cancelada.',
+        'resumed' => 'Assinatura retomada.',
+        'plan_changed' => 'Plano da assinatura alterado.',
     ],
 ];

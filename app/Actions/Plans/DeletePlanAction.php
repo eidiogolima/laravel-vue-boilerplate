@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Actions\Plans;
+
+use App\Models\Plan;
+use App\Services\Billing\StripeBillingService;
+
+class DeletePlanAction
+{
+    public function __construct(private readonly StripeBillingService $billing) {}
+
+    public function handle(Plan $plan): void
+    {
+        if ($plan->stripe_product_id !== null) {
+            $this->billing->archiveProduct($plan);
+        }
+
+        $plan->delete();
+    }
+}
