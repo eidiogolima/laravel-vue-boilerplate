@@ -9,6 +9,7 @@ use App\Models\Team;
 use Illuminate\Support\Collection;
 use Laravel\Cashier\Cashier;
 use Laravel\Cashier\Invoice;
+use Laravel\Cashier\Subscription;
 
 class StripeBillingService
 {
@@ -46,6 +47,11 @@ class StripeBillingService
     public function cancelNow(Team $team): void
     {
         $team->subscription($this->subscriptionType())?->cancelNow();
+    }
+
+    public function cancelSubscriptionNow(Subscription $subscription): void
+    {
+        $subscription->cancelNow();
     }
 
     public function resume(Team $team): void
