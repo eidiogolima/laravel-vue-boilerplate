@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Link, router, usePage } from '@inertiajs/vue3';
 import { ChevronRight, LogOut, Settings } from '@lucide/vue';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import AppearanceSegmentedControl from '@/components/appearance/AppearanceSegmentedControl.vue';
 import {
     Sheet,
@@ -30,13 +30,20 @@ withDefaults(
 
 const user = computed(() => usePage().props.auth.user);
 
+const open = ref(false);
+
+const close = (): void => {
+    open.value = false;
+};
+
 const handleLogout = (): void => {
+    close();
     router.flushAll();
 };
 </script>
 
 <template>
-    <Sheet>
+    <Sheet v-model:open="open">
         <SheetTrigger as-child>
             <button
                 type="button"
@@ -77,6 +84,7 @@ const handleLogout = (): void => {
                         v-for="item in extraItems"
                         :key="item.title"
                         :href="item.href"
+                        @click="close"
                         class="flex items-center gap-3 border-b px-4 py-3.5 text-sm font-medium transition-colors active:bg-muted"
                     >
                         <component :is="item.icon" class="size-5" />
@@ -87,6 +95,7 @@ const handleLogout = (): void => {
                     </Link>
                     <Link
                         :href="editProfile()"
+                        @click="close"
                         class="flex items-center gap-3 px-4 py-3.5 text-sm font-medium transition-colors active:bg-muted"
                     >
                         <Settings class="size-5" />
