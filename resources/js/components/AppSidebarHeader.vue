@@ -4,6 +4,7 @@ import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
 import LocaleSwitcher from '@/components/LocaleSwitcher.vue';
 import NotificationBell from '@/components/notifications/NotificationBell.vue';
+import TeamSwitcher from '@/components/teams/TeamSwitcher.vue';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 import type { BreadcrumbItem } from '@/types';
@@ -26,10 +27,10 @@ const appName = usePage().props.name;
     >
         <Link
             :href="dashboard()"
-            class="flex items-center gap-2 font-semibold md:hidden"
+            class="flex shrink-0 items-center gap-2 font-semibold md:hidden"
         >
             <AppLogoIcon class="size-6 fill-current" />
-            {{ appName }}
+            <span class="hidden min-[400px]:inline">{{ appName }}</span>
         </Link>
         <div class="hidden items-center gap-2 md:flex">
             <SidebarTrigger class="-ml-1" />
@@ -37,7 +38,8 @@ const appName = usePage().props.name;
                 <Breadcrumbs :breadcrumbs="breadcrumbs" />
             </template>
         </div>
-        <div class="ml-auto flex items-center gap-2">
+        <div class="ml-auto flex min-w-0 items-center gap-1 sm:gap-2">
+            <TeamSwitcher />
             <LocaleSwitcher />
             <div class="hidden md:block">
                 <NotificationBell />

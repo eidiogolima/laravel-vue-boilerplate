@@ -26,6 +26,7 @@ declare module '@inertiajs/core' {
             locales: LocaleOption[];
             auth: Auth;
             currentTeam: TeamSummary | null;
+            teams: TeamSummary[];
             unreadNotificationsCount: number;
             openErrorLogsCount: number;
             recentNotifications?: PaginatedResource<AppNotification> | null;

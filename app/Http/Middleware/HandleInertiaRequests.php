@@ -7,6 +7,7 @@ namespace App\Http\Middleware;
 use App\Actions\ErrorLogs\CountOpenErrorLogsAction;
 use App\Actions\Notifications\CountUnreadNotificationsAction;
 use App\Actions\Notifications\ListUserNotificationsAction;
+use App\Actions\Teams\ListSwitchableTeamsAction;
 use App\Enums\SupportedLocale;
 use App\Http\Resources\NotificationResource;
 use App\Http\Resources\TeamSummaryResource;
@@ -63,6 +64,9 @@ class HandleInertiaRequests extends Middleware
             'currentTeam' => fn (): ?array => $request->user()?->currentTeam
                 ? TeamSummaryResource::make($request->user()->currentTeam)->resolve($request)
                 : null,
+            'teams' => fn (): array => $request->user()
+                ? TeamSummaryResource::collection(app(ListSwitchableTeamsAction::class)->handle($request->user()))->resolve($request)
+                : [],
             'unreadNotificationsCount' => fn (): int => $request->user()
                 ? app(CountUnreadNotificationsAction::class)->handle($request->user())
                 : 0,
