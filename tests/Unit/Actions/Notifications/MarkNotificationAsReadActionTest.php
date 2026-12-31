@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Actions\Notifications\MarkNotificationAsReadAction;
-use App\Models\User;
-use App\Notifications\SystemAlertNotification;
+use App\Modules\Notifications\Actions\MarkNotificationAsReadAction;
+use App\Modules\Notifications\Notifications\SystemAlertNotification;
+use App\Modules\Users\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

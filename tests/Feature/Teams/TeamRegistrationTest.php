@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Enums\TeamRole;
-use App\Enums\UserRole;
-use App\Models\User;
+use App\Modules\Teams\Enums\TeamRole;
+use App\Modules\Users\Enums\UserRole;
+use App\Modules\Users\Models\User;
 
 test('registering creates a personal team owned by the new user', function () {
     $this->post(route('register.store'), [

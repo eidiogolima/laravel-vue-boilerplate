@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Actions\Auth\StartUserSessionAction;
-use App\Models\User;
+use App\Modules\Auth\Actions\StartUserSessionAction;
+use App\Modules\Users\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;

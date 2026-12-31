@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Actions\ErrorLogs\ExtractStackFramesAction;
+use App\Modules\ErrorLogs\Actions\ExtractStackFramesAction;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class);

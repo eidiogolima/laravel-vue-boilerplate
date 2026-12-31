@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Enums\EmailTemplate;
-use App\Models\User;
-use App\Notifications\EmailTemplateTestNotification;
+use App\Modules\EmailTemplates\Enums\EmailTemplate;
+use App\Modules\EmailTemplates\Notifications\EmailTemplateTestNotification;
+use App\Modules\Users\Models\User;
 use Illuminate\Support\Facades\Notification;
 use Inertia\Testing\AssertableInertia as Assert;
 

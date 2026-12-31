@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Actions\ErrorLogs\RedactSensitiveDataAction;
+use App\Modules\ErrorLogs\Actions\RedactSensitiveDataAction;
 use Illuminate\Http\UploadedFile;
 use Tests\TestCase;
 

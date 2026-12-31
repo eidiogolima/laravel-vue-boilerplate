@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Actions\Integrations\ResolveIntegrationStatusAction;
-use App\Enums\IntegrationStatus;
+use App\Modules\Integrations\Actions\ResolveIntegrationStatusAction;
+use App\Modules\Integrations\Enums\IntegrationStatus;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class);

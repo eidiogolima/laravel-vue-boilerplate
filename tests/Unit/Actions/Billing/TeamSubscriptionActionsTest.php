@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-use App\Actions\Billing\CancelTeamSubscriptionAction;
-use App\Actions\Billing\CancelTeamSubscriptionNowAction;
-use App\Actions\Billing\ResumeTeamSubscriptionAction;
-use App\Actions\Billing\SwapTeamSubscriptionAction;
-use App\Models\Plan;
-use App\Models\Team;
-use App\Services\Billing\StripeBillingService;
+use App\Modules\Billing\Actions\CancelTeamSubscriptionAction;
+use App\Modules\Billing\Actions\CancelTeamSubscriptionNowAction;
+use App\Modules\Billing\Actions\ResumeTeamSubscriptionAction;
+use App\Modules\Billing\Actions\SwapTeamSubscriptionAction;
+use App\Modules\Billing\Models\Plan;
+use App\Modules\Billing\Services\StripeBillingService;
+use App\Modules\Teams\Models\Team;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

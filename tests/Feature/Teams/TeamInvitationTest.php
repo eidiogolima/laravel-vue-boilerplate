@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use App\Actions\Teams\AddTeamMemberAction;
-use App\Enums\TeamRole;
-use App\Models\Team;
-use App\Models\TeamInvitation;
-use App\Models\User;
-use App\Notifications\TeamInvitationNotification;
+use App\Modules\Teams\Actions\AddTeamMemberAction;
+use App\Modules\Teams\Enums\TeamRole;
+use App\Modules\Teams\Models\Team;
+use App\Modules\Teams\Models\TeamInvitation;
+use App\Modules\Teams\Notifications\TeamInvitationNotification;
+use App\Modules\Users\Models\User;
 use Illuminate\Support\Facades\Notification;
 
 test('owners and admins can invite people but members cannot', function (TeamRole $role, bool $allowed) {

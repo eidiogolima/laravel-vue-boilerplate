@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Form } from '@inertiajs/vue3';
 import { Trash2 } from '@lucide/vue';
-import PlanController from '@/actions/App/Http/Controllers/Admin/PlanController';
+import PlanController from '@/actions/App/Modules/Billing/Http/Controllers/Admin/PlanController';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,

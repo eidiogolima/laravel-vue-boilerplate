@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Models\Plan;
-use App\Models\Team;
+use App\Modules\Billing\Models\Plan;
+use App\Modules\Teams\Models\Team;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Laravel\Cashier\Subscription;

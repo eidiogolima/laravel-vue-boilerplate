@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Enums\SupportedLocale;
+use App\Modules\Locale\Enums\SupportedLocale;
 
 test('options list every supported locale with its native label', function () {
     expect(SupportedLocale::options())->toBe([

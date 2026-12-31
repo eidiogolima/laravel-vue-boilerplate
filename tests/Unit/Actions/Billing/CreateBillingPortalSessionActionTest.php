@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Actions\Billing\CreateBillingPortalSessionAction;
-use App\Models\Team;
-use App\Services\Billing\StripeBillingService;
+use App\Modules\Billing\Actions\CreateBillingPortalSessionAction;
+use App\Modules\Billing\Services\StripeBillingService;
+use App\Modules\Teams\Models\Team;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

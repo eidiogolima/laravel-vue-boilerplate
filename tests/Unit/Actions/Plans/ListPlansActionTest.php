@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Actions\Plans\ListPlansAction;
-use App\Models\Plan;
+use App\Modules\Billing\Actions\Plans\ListPlansAction;
+use App\Modules\Billing\Models\Plan;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

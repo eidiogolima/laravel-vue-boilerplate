@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use App\Actions\ErrorLogs\RecordErrorLogAction;
-use App\Enums\ErrorLogContext;
-use App\Models\ErrorLog;
-use App\Models\User;
+use App\Modules\ErrorLogs\Actions\RecordErrorLogAction;
+use App\Modules\ErrorLogs\Enums\ErrorLogContext;
+use App\Modules\ErrorLogs\Models\ErrorLog;
+use App\Modules\Users\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
 use Symfony\Component\HttpKernel\Exception\HttpException;

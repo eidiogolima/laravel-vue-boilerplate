@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Actions\ErrorLogs\ExtractCodeSnippetAction;
+use App\Modules\ErrorLogs\Actions\ExtractCodeSnippetAction;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class);

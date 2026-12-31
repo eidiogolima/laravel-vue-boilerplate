@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Models\User;
+use App\Modules\Users\Models\User;
 
 test('profile page is displayed', function () {
     $user = User::factory()->create();

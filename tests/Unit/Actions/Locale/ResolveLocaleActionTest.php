@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Actions\Locale\ResolveLocaleAction;
-use App\Enums\SupportedLocale;
+use App\Modules\Locale\Actions\ResolveLocaleAction;
+use App\Modules\Locale\Enums\SupportedLocale;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class);

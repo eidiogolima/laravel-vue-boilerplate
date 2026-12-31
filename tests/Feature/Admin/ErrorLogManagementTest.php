@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use App\Actions\ErrorLogs\RedactSensitiveDataAction;
-use App\Enums\ErrorLogContext;
-use App\Models\ErrorLog;
-use App\Models\User;
+use App\Modules\ErrorLogs\Actions\RedactSensitiveDataAction;
+use App\Modules\ErrorLogs\Enums\ErrorLogContext;
+use App\Modules\ErrorLogs\Models\ErrorLog;
+use App\Modules\Users\Models\User;
 use Illuminate\Support\Facades\Route;
 use Inertia\Testing\AssertableInertia as Assert;
 

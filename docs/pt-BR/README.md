@@ -45,6 +45,7 @@ O `composer setup` instala as dependências, cria o `.env`, gera a chave da apli
 Todas as convenções são obrigatórias e estão descritas no [guia de contribuição](../../CONTRIBUTING.md#conventions), em inglês (e no `CLAUDE.md`, para agentes de IA). Em resumo:
 
 - Código em inglês. Português só é permitido em textos exibidos ao usuário, armazenados em `lang/{en,es,pt_BR}/messages.php` e `lang/{en,es,pt_BR}/errors.php`, sempre nos três idiomas.
+- O app é um monólito modular: cada funcionalidade fica em `app/Modules/<Módulo>` e os módulos só conversam entre si por Actions, Models e Enums. Veja a [arquitetura](ARCHITECTURE.md).
 - A lógica de negócio fica em Actions com uma única responsabilidade. Services são apenas para integrações externas. Controllers não têm lógica de negócio.
 - Form Requests e API Resources são obrigatórios, e listagens são sempre paginadas.
 - `declare(strict_types=1)` e tipagem completa em todo o código. Nenhum comentário no código.

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Form } from '@inertiajs/vue3';
-import BillingPortalController from '@/actions/App/Http/Controllers/Billing/BillingPortalController';
-import SubscriptionController from '@/actions/App/Http/Controllers/Billing/SubscriptionController';
+import BillingPortalController from '@/actions/App/Modules/Billing/Http/Controllers/BillingPortalController';
+import SubscriptionController from '@/actions/App/Modules/Billing/Http/Controllers/SubscriptionController';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import {

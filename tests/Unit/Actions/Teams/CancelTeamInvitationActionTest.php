@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Actions\Teams\CancelTeamInvitationAction;
-use App\Models\TeamInvitation;
+use App\Modules\Teams\Actions\CancelTeamInvitationAction;
+use App\Modules\Teams\Models\TeamInvitation;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use App\Actions\Teams\AcceptTeamInvitationAction;
-use App\Enums\TeamRole;
-use App\Models\TeamInvitation;
-use App\Models\User;
+use App\Modules\Teams\Actions\AcceptTeamInvitationAction;
+use App\Modules\Teams\Enums\TeamRole;
+use App\Modules\Teams\Models\TeamInvitation;
+use App\Modules\Users\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

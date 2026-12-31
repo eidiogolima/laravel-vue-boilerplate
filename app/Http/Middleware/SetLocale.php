@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
-use App\Actions\Locale\RememberLocaleAction;
-use App\Actions\Locale\ResolveLocaleAction;
+use App\Modules\Locale\Actions\RememberLocaleAction;
+use App\Modules\Locale\Actions\ResolveLocaleAction;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Actions\Teams\SwitchCurrentTeamAction;
-use App\Models\Team;
-use App\Models\User;
+use App\Modules\Teams\Actions\SwitchCurrentTeamAction;
+use App\Modules\Teams\Models\Team;
+use App\Modules\Users\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

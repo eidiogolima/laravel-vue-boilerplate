@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use App\Actions\ErrorLogs\RecordErrorLogAction;
 use App\Http\Middleware\HandleAppearance;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
+use App\Modules\ErrorLogs\Actions\RecordErrorLogAction;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;

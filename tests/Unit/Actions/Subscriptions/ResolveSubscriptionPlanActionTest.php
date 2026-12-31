@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Actions\Subscriptions\ResolveSubscriptionPlanAction;
-use App\Models\Plan;
-use App\Models\Team;
+use App\Modules\Billing\Actions\Subscriptions\ResolveSubscriptionPlanAction;
+use App\Modules\Billing\Models\Plan;
+use App\Modules\Teams\Models\Team;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

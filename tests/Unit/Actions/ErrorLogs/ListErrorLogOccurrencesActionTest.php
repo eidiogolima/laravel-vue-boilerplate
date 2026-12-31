@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Actions\ErrorLogs\ListErrorLogOccurrencesAction;
-use App\Models\ErrorLog;
+use App\Modules\ErrorLogs\Actions\ListErrorLogOccurrencesAction;
+use App\Modules\ErrorLogs\Models\ErrorLog;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

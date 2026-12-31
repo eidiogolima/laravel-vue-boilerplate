@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use App\Models\Plan;
-use App\Models\Team;
-use App\Models\User;
-use App\Services\Billing\StripeBillingService;
+use App\Modules\Billing\Models\Plan;
+use App\Modules\Billing\Services\StripeBillingService;
+use App\Modules\Teams\Models\Team;
+use App\Modules\Users\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
 test('guests are redirected to the login page', function (string $method, string $routeName) {

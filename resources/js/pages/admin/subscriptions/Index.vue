@@ -3,7 +3,7 @@ import { Form, Head, router } from '@inertiajs/vue3';
 import { RotateCcw, Search } from '@lucide/vue';
 import { useDebounceFn } from '@vueuse/core';
 import { ref, watch } from 'vue';
-import SubscriptionController from '@/actions/App/Http/Controllers/Admin/SubscriptionController';
+import SubscriptionController from '@/actions/App/Modules/Billing/Http/Controllers/Admin/SubscriptionController';
 import PaginationControls from '@/components/admin/PaginationControls.vue';
 import CancelSubscriptionDialog from '@/components/admin/subscriptions/CancelSubscriptionDialog.vue';
 import ChangeSubscriptionPlanDialog from '@/components/admin/subscriptions/ChangeSubscriptionPlanDialog.vue';

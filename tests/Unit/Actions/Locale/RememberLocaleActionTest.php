@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Actions\Locale\RememberLocaleAction;
-use App\Enums\SupportedLocale;
+use App\Modules\Locale\Actions\RememberLocaleAction;
+use App\Modules\Locale\Enums\SupportedLocale;
 use Illuminate\Support\Facades\Cookie;
 use Tests\TestCase;
 

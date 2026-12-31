@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Actions\Teams\UpdateTeamAction;
-use App\Models\Team;
+use App\Modules\Teams\Actions\UpdateTeamAction;
+use App\Modules\Teams\Models\Team;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

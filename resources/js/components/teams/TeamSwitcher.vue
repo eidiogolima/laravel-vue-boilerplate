@@ -2,7 +2,7 @@
 import { Link, router, usePage } from '@inertiajs/vue3';
 import { Check, ChevronsUpDown, Plus, UsersRound } from '@lucide/vue';
 import { computed } from 'vue';
-import CurrentTeamController from '@/actions/App/Http/Controllers/Teams/CurrentTeamController';
+import CurrentTeamController from '@/actions/App/Modules/Teams/Http/Controllers/CurrentTeamController';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -24,9 +24,13 @@ const switchTo = (teamId: number): void => {
         return;
     }
 
-    router.put(CurrentTeamController.update.url(teamId), {}, {
-        preserveScroll: true,
-    });
+    router.put(
+        CurrentTeamController.update.url(teamId),
+        {},
+        {
+            preserveScroll: true,
+        },
+    );
 };
 </script>
 
@@ -35,7 +39,7 @@ const switchTo = (teamId: number): void => {
         <DropdownMenuTrigger as-child>
             <button
                 type="button"
-                class="flex h-9 min-w-0 max-w-40 items-center gap-2 rounded-full border bg-background px-3 text-sm font-medium transition-colors hover:bg-accent data-[state=open]:bg-accent sm:max-w-56"
+                class="flex h-9 max-w-40 min-w-0 items-center gap-2 rounded-full border bg-background px-3 text-sm font-medium transition-colors hover:bg-accent data-[state=open]:bg-accent sm:max-w-56"
                 :aria-label="trans('Switch team')"
                 data-test="team-switcher"
             >

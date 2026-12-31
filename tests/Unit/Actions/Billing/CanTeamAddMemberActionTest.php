@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-use App\Actions\Billing\CanTeamAddMemberAction;
-use App\Actions\Teams\AddTeamMemberAction;
-use App\Enums\TeamRole;
-use App\Models\Plan;
-use App\Models\Team;
-use App\Models\TeamInvitation;
-use App\Models\User;
+use App\Modules\Billing\Actions\CanTeamAddMemberAction;
+use App\Modules\Billing\Models\Plan;
+use App\Modules\Teams\Actions\AddTeamMemberAction;
+use App\Modules\Teams\Enums\TeamRole;
+use App\Modules\Teams\Models\Team;
+use App\Modules\Teams\Models\TeamInvitation;
+use App\Modules\Users\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

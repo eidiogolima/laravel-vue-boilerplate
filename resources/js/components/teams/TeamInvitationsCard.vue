@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Form } from '@inertiajs/vue3';
 import { X } from '@lucide/vue';
-import TeamInvitationController from '@/actions/App/Http/Controllers/Teams/TeamInvitationController';
+import TeamInvitationController from '@/actions/App/Modules/Teams/Http/Controllers/TeamInvitationController';
 import PaginationControls from '@/components/admin/PaginationControls.vue';
 import TeamRoleBadge from '@/components/teams/TeamRoleBadge.vue';
 import { Badge } from '@/components/ui/badge';

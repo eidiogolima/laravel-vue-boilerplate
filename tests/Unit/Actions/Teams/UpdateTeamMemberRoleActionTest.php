@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use App\Actions\Teams\AddTeamMemberAction;
-use App\Actions\Teams\UpdateTeamMemberRoleAction;
-use App\Enums\TeamRole;
-use App\Models\Team;
-use App\Models\User;
+use App\Modules\Teams\Actions\AddTeamMemberAction;
+use App\Modules\Teams\Actions\UpdateTeamMemberRoleAction;
+use App\Modules\Teams\Enums\TeamRole;
+use App\Modules\Teams\Models\Team;
+use App\Modules\Users\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

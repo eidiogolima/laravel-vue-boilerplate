@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Form, Head, Link } from '@inertiajs/vue3';
-import TeamController from '@/actions/App/Http/Controllers/Teams/TeamController';
-import CurrentTeamController from '@/actions/App/Http/Controllers/Teams/CurrentTeamController';
+import TeamController from '@/actions/App/Modules/Teams/Http/Controllers/TeamController';
+import CurrentTeamController from '@/actions/App/Modules/Teams/Http/Controllers/CurrentTeamController';
 import PageContainer from '@/components/PageContainer.vue';
 import PaginationControls from '@/components/admin/PaginationControls.vue';
 import Heading from '@/components/Heading.vue';
