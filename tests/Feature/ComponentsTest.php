@@ -5,6 +5,10 @@ declare(strict_types=1);
 use App\Modules\Users\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
+beforeEach(function () {
+    config(['auth.verify_email' => true]);
+});
+
 test('guests are redirected to the login page', function () {
     $response = $this->get(route('components'));
 

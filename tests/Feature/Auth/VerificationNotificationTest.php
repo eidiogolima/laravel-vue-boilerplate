@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Notification;
 use Laravel\Fortify\Features;
 
 beforeEach(function () {
+    config(['auth.verify_email' => true]);
     $this->skipUnlessFortifyHas(Features::emailVerification());
 });
 
