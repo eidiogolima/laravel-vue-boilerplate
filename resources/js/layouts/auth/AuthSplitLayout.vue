@@ -2,6 +2,7 @@
 import { Link, usePage } from '@inertiajs/vue3';
 import { ArrowLeft, KeyRound, ShieldCheck, Zap } from '@lucide/vue';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
+import LocaleSwitcher from '@/components/LocaleSwitcher.vue';
 import { trans } from '@/lib/translation';
 import { home } from '@/routes';
 
@@ -118,13 +119,16 @@ const highlights = [
                     <AppLogoIcon class="size-7 fill-current" />
                     {{ appName }}
                 </Link>
-                <Link
-                    :href="home()"
-                    class="ml-auto flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                >
-                    <ArrowLeft class="size-4" />
-                    {{ trans('Back to home') }}
-                </Link>
+                <div class="ml-auto flex items-center gap-4">
+                    <Link
+                        :href="home()"
+                        class="flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                        <ArrowLeft class="size-4" />
+                        {{ trans('Back to home') }}
+                    </Link>
+                    <LocaleSwitcher />
+                </div>
             </div>
 
             <div class="flex flex-1 items-center justify-center py-12">
