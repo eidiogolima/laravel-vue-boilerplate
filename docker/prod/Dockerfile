@@ -1,6 +1,7 @@
 FROM php:8.5.12-fpm-alpine AS base
 
-RUN apk add --no-cache libpq \
+RUN apk upgrade --no-cache \
+    && apk add --no-cache libpq \
     && apk add --no-cache --virtual .build-deps postgresql-dev \
     && docker-php-ext-install -j"$(nproc)" \
         pdo_mysql \
