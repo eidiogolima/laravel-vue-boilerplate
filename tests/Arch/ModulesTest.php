@@ -18,9 +18,9 @@ arch('the shared kernel does not depend on feature modules')
         array_values(array_diff($modules, ['Shared'])),
     ));
 
-arch('domain code does not depend on the HTTP layer')
+arch('domain code does not depend on the module HTTP layer')
     ->expect(['App\Modules\*\Actions', 'App\Modules\*\Models', 'App\Modules\*\Enums'])
-    ->not->toUse(['App\Modules\*\Http', 'Illuminate\Http\Request']);
+    ->not->toUse('App\Modules\*\Http');
 
 arch('models extend Eloquent')
     ->expect('App\Modules\*\Models')

@@ -15,17 +15,22 @@ use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Str;
+use UnexpectedValueException;
 
 class BuildEmailTemplateMessageAction
 {
     public function handle(EmailTemplate $template, User $recipient): MailMessage
     {
-        return match ($template) {
+        $message = match ($template) {
             EmailTemplate::TeamInvitation => (new TeamInvitationNotification($this->sampleInvitation($recipient)))->toMail($recipient),
             EmailTemplate::VerifyEmail => (new VerifyEmail)->toMail($recipient),
             EmailTemplate::ResetPassword => (new ResetPassword(Str::random(64)))->toMail($recipient),
             EmailTemplate::PaymentFailed => (new PaymentFailedNotification($this->sampleTeam()))->toMail($recipient),
         };
+
+        return $message instanceof MailMessage
+            ? $message
+            : throw new UnexpectedValueException('The email template must build a MailMessage.');
     }
 
     private function sampleTeam(): Team
