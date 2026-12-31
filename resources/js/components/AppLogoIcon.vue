@@ -20,22 +20,8 @@ defineProps<Props>();
         :class="className"
         v-bind="$attrs"
     >
-        <rect
-            x="2"
-            y="13"
-            width="5.5"
-            height="9"
-            rx="1.5"
-            fill-opacity="0.45"
-        />
-        <rect
-            x="9.25"
-            y="7.5"
-            width="5.5"
-            height="14.5"
-            rx="1.5"
-            fill-opacity="0.7"
-        />
-        <rect x="16.5" y="2" width="5.5" height="20" rx="1.5" />
+        <path d="M3 18.5V15.5L12 20L21 15.5V18.5L12 23Z" fill-opacity="0.45" />
+        <path d="M3 12.5V9.5L12 14L21 9.5V12.5L12 17Z" fill-opacity="0.7" />
+        <path d="M12 2L21 6.5L12 11L3 6.5Z" />
     </svg>
 </template>
