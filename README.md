@@ -45,6 +45,7 @@ composer dev
 All conventions are mandatory and described in the [Contributing Guide](CONTRIBUTING.md#conventions) (and in `CLAUDE.md` for AI agents). In short:
 
 - Code in English. Portuguese is only allowed in user-facing text, stored in `lang/{en,es,pt_BR}/messages.php` and `lang/{en,es,pt_BR}/errors.php`, always in all three languages.
+- The app is a modular monolith: each feature lives in `app/Modules/<Module>` and modules only talk to each other through their Actions, Models and Enums. See [Architecture](docs/ARCHITECTURE.md).
 - Business logic lives in single-purpose Actions. Services are only for external integrations. Controllers have no business logic.
 - Form Requests and API Resources are mandatory, and listings are always paginated.
 - `declare(strict_types=1)` and full typing everywhere. No comments in code.

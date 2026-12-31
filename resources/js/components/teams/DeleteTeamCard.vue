@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Form } from '@inertiajs/vue3';
-import TeamController from '@/actions/App/Http/Controllers/Teams/TeamController';
+import TeamController from '@/actions/App/Modules/Teams/Http/Controllers/TeamController';
 import { Button } from '@/components/ui/button';
 import {
     Card,

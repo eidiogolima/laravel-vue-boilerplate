@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { router, usePage } from '@inertiajs/vue3';
-import TeamMemberController from '@/actions/App/Http/Controllers/Teams/TeamMemberController';
+import TeamMemberController from '@/actions/App/Modules/Teams/Http/Controllers/TeamMemberController';
 import PaginationControls from '@/components/admin/PaginationControls.vue';
 import RemoveTeamMemberDialog from '@/components/teams/RemoveTeamMemberDialog.vue';
 import TeamRoleBadge from '@/components/teams/TeamRoleBadge.vue';

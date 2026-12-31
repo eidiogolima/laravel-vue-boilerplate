@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Form } from '@inertiajs/vue3';
 import { ArrowLeftRight } from '@lucide/vue';
-import SubscriptionController from '@/actions/App/Http/Controllers/Admin/SubscriptionController';
+import SubscriptionController from '@/actions/App/Modules/Billing/Http/Controllers/Admin/SubscriptionController';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import {

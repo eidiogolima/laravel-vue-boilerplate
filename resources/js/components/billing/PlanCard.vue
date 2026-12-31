@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { Form } from '@inertiajs/vue3';
 import { Check } from '@lucide/vue';
-import CheckoutController from '@/actions/App/Http/Controllers/Billing/CheckoutController';
-import SubscriptionController from '@/actions/App/Http/Controllers/Billing/SubscriptionController';
+import CheckoutController from '@/actions/App/Modules/Billing/Http/Controllers/CheckoutController';
+import SubscriptionController from '@/actions/App/Modules/Billing/Http/Controllers/SubscriptionController';
 import InputError from '@/components/InputError.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';

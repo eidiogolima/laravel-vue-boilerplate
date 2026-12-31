@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
-use App\Actions\ErrorLogs\CountOpenErrorLogsAction;
-use App\Actions\Notifications\CountUnreadNotificationsAction;
-use App\Actions\Notifications\ListUserNotificationsAction;
-use App\Actions\Teams\ListSwitchableTeamsAction;
-use App\Enums\SupportedLocale;
-use App\Http\Resources\NotificationResource;
-use App\Http\Resources\TeamSummaryResource;
-use App\Models\ErrorLog;
-use App\Models\User;
+use App\Modules\ErrorLogs\Actions\CountOpenErrorLogsAction;
+use App\Modules\ErrorLogs\Models\ErrorLog;
+use App\Modules\Locale\Enums\SupportedLocale;
+use App\Modules\Notifications\Actions\CountUnreadNotificationsAction;
+use App\Modules\Notifications\Actions\ListUserNotificationsAction;
+use App\Modules\Notifications\Http\Resources\NotificationResource;
+use App\Modules\Teams\Actions\ListSwitchableTeamsAction;
+use App\Modules\Teams\Http\Resources\TeamSummaryResource;
+use App\Modules\Users\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Inertia\Inertia;

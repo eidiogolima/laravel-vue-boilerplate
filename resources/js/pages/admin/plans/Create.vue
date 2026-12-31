@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
-import PlanController from '@/actions/App/Http/Controllers/Admin/PlanController';
+import PlanController from '@/actions/App/Modules/Billing/Http/Controllers/Admin/PlanController';
 import PlanForm from '@/components/admin/plans/PlanForm.vue';
 import Heading from '@/components/Heading.vue';
 import PageContainer from '@/components/PageContainer.vue';

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Middleware\HandleAppearance;
-use App\Models\User;
+use App\Modules\Users\Models\User;
 
 test('the stored appearance applies to the authenticated area', function () {
     $this->actingAs(User::factory()->create())

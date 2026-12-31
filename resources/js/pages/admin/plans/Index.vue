@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Form, Head, Link } from '@inertiajs/vue3';
 import { Pencil, Plus, Star } from '@lucide/vue';
-import PlanController from '@/actions/App/Http/Controllers/Admin/PlanController';
+import PlanController from '@/actions/App/Modules/Billing/Http/Controllers/Admin/PlanController';
 import PaginationControls from '@/components/admin/PaginationControls.vue';
 import DeletePlanDialog from '@/components/admin/plans/DeletePlanDialog.vue';
 import Heading from '@/components/Heading.vue';

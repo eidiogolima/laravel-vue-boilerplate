@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Actions\Teams\CreatePersonalTeamAction;
-use App\Enums\TeamRole;
-use App\Models\User;
+use App\Modules\Teams\Actions\CreatePersonalTeamAction;
+use App\Modules\Teams\Enums\TeamRole;
+use App\Modules\Users\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Actions\EmailTemplates\ListEmailTemplatesAction;
-use App\Enums\EmailTemplate;
+use App\Modules\EmailTemplates\Actions\ListEmailTemplatesAction;
+use App\Modules\EmailTemplates\Enums\EmailTemplate;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class);

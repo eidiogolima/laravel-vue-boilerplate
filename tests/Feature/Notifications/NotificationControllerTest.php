@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Enums\NotificationLevel;
-use App\Models\User;
-use App\Notifications\SystemAlertNotification;
+use App\Modules\Notifications\Enums\NotificationLevel;
+use App\Modules\Notifications\Notifications\SystemAlertNotification;
+use App\Modules\Users\Models\User;
 use Illuminate\Notifications\DatabaseNotification;
 use Inertia\Testing\AssertableInertia as Assert;
 

@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Actions\Auth\FindOrCreateUserFromGoogleAction;
-use App\Models\User;
+use App\Modules\Auth\Actions\FindOrCreateUserFromGoogleAction;
+use App\Modules\Users\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Socialite\Two\User as GoogleUser;

@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Actions\ErrorLogs\SummarizeErrorLogOccurrencesAction;
-use App\Models\ErrorLog;
+use App\Modules\ErrorLogs\Actions\SummarizeErrorLogOccurrencesAction;
+use App\Modules\ErrorLogs\Models\ErrorLog;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Tests\TestCase;

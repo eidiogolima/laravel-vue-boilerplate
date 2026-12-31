@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Form } from '@inertiajs/vue3';
 import { Trash2 } from '@lucide/vue';
-import ErrorLogController from '@/actions/App/Http/Controllers/Admin/ErrorLogController';
+import ErrorLogController from '@/actions/App/Modules/ErrorLogs/Http/Controllers/Admin/ErrorLogController';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,

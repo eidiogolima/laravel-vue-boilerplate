@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use App\Actions\ErrorLogs\ListErrorLogsAction;
-use App\Enums\ErrorLogResolution;
-use App\Enums\HttpStatusCodeRange;
-use App\Enums\SortOrder;
-use App\Models\ErrorLog;
+use App\Modules\ErrorLogs\Actions\ListErrorLogsAction;
+use App\Modules\ErrorLogs\Enums\ErrorLogResolution;
+use App\Modules\ErrorLogs\Enums\HttpStatusCodeRange;
+use App\Modules\ErrorLogs\Models\ErrorLog;
+use App\Modules\Shared\Enums\SortOrder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use App\Actions\Billing\CreateCheckoutSessionAction;
-use App\Models\Plan;
-use App\Models\Team;
-use App\Services\Billing\StripeBillingService;
+use App\Modules\Billing\Actions\CreateCheckoutSessionAction;
+use App\Modules\Billing\Models\Plan;
+use App\Modules\Billing\Services\StripeBillingService;
+use App\Modules\Teams\Models\Team;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

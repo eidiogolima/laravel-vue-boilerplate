@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Actions\Integrations\DescribeIntegrationAction;
-use App\Enums\Integration;
+use App\Modules\Integrations\Actions\DescribeIntegrationAction;
+use App\Modules\Integrations\Enums\Integration;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

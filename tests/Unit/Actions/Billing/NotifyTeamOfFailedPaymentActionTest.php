@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Actions\Billing\NotifyTeamOfFailedPaymentAction;
-use App\Models\Team;
-use App\Notifications\PaymentFailedNotification;
+use App\Modules\Billing\Actions\NotifyTeamOfFailedPaymentAction;
+use App\Modules\Billing\Notifications\PaymentFailedNotification;
+use App\Modules\Teams\Models\Team;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;

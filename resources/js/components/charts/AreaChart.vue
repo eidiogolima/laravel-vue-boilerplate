@@ -273,9 +273,7 @@ const clearHoveredIndex = (): void => {
 
         <table class="sr-only">
             <caption>
-                {{
-                    seriesLabel
-                }}
+                {{ seriesLabel }}
             </caption>
             <tbody>
                 <tr v-for="point in points" :key="point.label">

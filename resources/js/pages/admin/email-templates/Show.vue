@@ -2,7 +2,7 @@
 import { Form, Head } from '@inertiajs/vue3';
 import { Monitor, Moon, Send, Smartphone, Sun } from '@lucide/vue';
 import { computed, ref } from 'vue';
-import EmailTemplateController from '@/actions/App/Http/Controllers/Admin/EmailTemplateController';
+import EmailTemplateController from '@/actions/App/Modules/EmailTemplates/Http/Controllers/Admin/EmailTemplateController';
 import PageContainer from '@/components/PageContainer.vue';
 import Heading from '@/components/Heading.vue';
 import { Button } from '@/components/ui/button';

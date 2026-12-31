@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Form } from '@inertiajs/vue3';
 import { UserMinus } from '@lucide/vue';
-import TeamMemberController from '@/actions/App/Http/Controllers/Teams/TeamMemberController';
+import TeamMemberController from '@/actions/App/Modules/Teams/Http/Controllers/TeamMemberController';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,

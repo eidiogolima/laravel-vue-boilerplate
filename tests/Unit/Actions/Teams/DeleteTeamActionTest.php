@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use App\Actions\Teams\CreateTeamAction;
-use App\Actions\Teams\DeleteTeamAction;
-use App\Models\Plan;
-use App\Models\Team;
-use App\Models\User;
-use App\Services\Billing\StripeBillingService;
+use App\Modules\Billing\Models\Plan;
+use App\Modules\Billing\Services\StripeBillingService;
+use App\Modules\Teams\Actions\CreateTeamAction;
+use App\Modules\Teams\Actions\DeleteTeamAction;
+use App\Modules\Teams\Models\Team;
+use App\Modules\Users\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

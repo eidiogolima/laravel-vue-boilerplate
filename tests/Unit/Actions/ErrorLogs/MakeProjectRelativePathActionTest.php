@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Actions\ErrorLogs\MakeProjectRelativePathAction;
+use App\Modules\ErrorLogs\Actions\MakeProjectRelativePathAction;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class);

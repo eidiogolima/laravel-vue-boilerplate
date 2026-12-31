@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Actions\Users\UpdateUserAction;
-use App\Enums\UserRole;
-use App\Models\User;
+use App\Modules\Users\Actions\UpdateUserAction;
+use App\Modules\Users\Enums\UserRole;
+use App\Modules\Users\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;

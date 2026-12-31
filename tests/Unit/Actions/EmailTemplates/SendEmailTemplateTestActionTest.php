@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use App\Actions\EmailTemplates\SendEmailTemplateTestAction;
-use App\Enums\EmailTemplate;
-use App\Models\User;
-use App\Notifications\EmailTemplateTestNotification;
+use App\Modules\EmailTemplates\Actions\SendEmailTemplateTestAction;
+use App\Modules\EmailTemplates\Enums\EmailTemplate;
+use App\Modules\EmailTemplates\Notifications\EmailTemplateTestNotification;
+use App\Modules\Users\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Actions\EmailTemplates\BuildEmailTemplateMessageAction;
-use App\Enums\EmailTemplate;
-use App\Models\User;
+use App\Modules\EmailTemplates\Actions\BuildEmailTemplateMessageAction;
+use App\Modules\EmailTemplates\Enums\EmailTemplate;
+use App\Modules\Users\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

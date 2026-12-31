@@ -46,8 +46,10 @@ These rules are mandatory.
 
 - Keep it simple. Do not add layers, patterns or abstractions that are not needed.
 - Follow SOLID and DRY.
-- Business logic lives in Actions (`app/Actions`). Each Action does one thing; compose Actions when more behavior is needed.
-- Services (`app/Services`) are only for integrations with external systems.
+- The app is a modular monolith. Every feature lives in `app/Modules/<Module>` (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)); new features get a new module instead of new top-level folders.
+- Business logic lives in Actions (`app/Modules/<Module>/Actions`). Each Action does one thing; compose Actions when more behavior is needed.
+- Services (`app/Modules/<Module>/Services`) are only for integrations with external systems.
+- Modules must not reach into another module's Http layer. `Shared` must not depend on any other module (enforced by `tests/Arch/ModulesTest.php`).
 - Controllers contain no business logic: they receive a validated request, call Actions and return a response.
 
 ### Requests and responses

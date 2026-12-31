@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Models\User;
-use App\Notifications\SystemAlertNotification;
+use App\Modules\Notifications\Notifications\SystemAlertNotification;
+use App\Modules\Users\Models\User;
 use Illuminate\Support\Facades\Notification;
 
 test('the system alert is sent to every user when no recipient is given', function () {

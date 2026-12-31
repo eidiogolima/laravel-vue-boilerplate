@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use App\Actions\Teams\AddTeamMemberAction;
-use App\Actions\Teams\CreateTeamAction;
-use App\Enums\TeamRole;
-use App\Models\Team;
-use App\Models\TeamInvitation;
-use App\Models\User;
+use App\Modules\Teams\Actions\AddTeamMemberAction;
+use App\Modules\Teams\Actions\CreateTeamAction;
+use App\Modules\Teams\Enums\TeamRole;
+use App\Modules\Teams\Models\Team;
+use App\Modules\Teams\Models\TeamInvitation;
+use App\Modules\Users\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
 function teamWithMember(TeamRole $role): array

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head, setLayoutProps, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
-import UserController from '@/actions/App/Http/Controllers/Admin/UserController';
+import UserController from '@/actions/App/Modules/Users/Http/Controllers/Admin/UserController';
 import PageContainer from '@/components/PageContainer.vue';
 import UserForm from '@/components/admin/UserForm.vue';
 import Heading from '@/components/Heading.vue';

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Actions\Teams\SendTeamInvitationAction;
-use App\Models\TeamInvitation;
-use App\Notifications\TeamInvitationNotification;
+use App\Modules\Teams\Actions\SendTeamInvitationAction;
+use App\Modules\Teams\Models\TeamInvitation;
+use App\Modules\Teams\Notifications\TeamInvitationNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Support\Facades\Notification;

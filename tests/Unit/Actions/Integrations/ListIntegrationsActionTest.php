@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Actions\Integrations\ListIntegrationsAction;
-use App\Enums\Integration;
+use App\Modules\Integrations\Actions\ListIntegrationsAction;
+use App\Modules\Integrations\Enums\Integration;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class);

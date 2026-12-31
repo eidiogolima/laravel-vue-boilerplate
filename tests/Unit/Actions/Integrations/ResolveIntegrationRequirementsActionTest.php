@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Actions\Integrations\ResolveIntegrationRequirementsAction;
-use App\Enums\Integration;
-use App\Models\Plan;
+use App\Modules\Billing\Models\Plan;
+use App\Modules\Integrations\Actions\ResolveIntegrationRequirementsAction;
+use App\Modules\Integrations\Enums\Integration;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
-use App\Enums\ErrorLogContext;
-use App\Models\ErrorLog;
+use App\Modules\ErrorLogs\Enums\ErrorLogContext;
+use App\Modules\ErrorLogs\Models\ErrorLog;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use RuntimeException;
 

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use App\Actions\Teams\InviteTeamMemberAction;
-use App\Enums\TeamRole;
-use App\Models\Team;
-use App\Models\User;
-use App\Notifications\TeamInvitationNotification;
+use App\Modules\Teams\Actions\InviteTeamMemberAction;
+use App\Modules\Teams\Enums\TeamRole;
+use App\Modules\Teams\Models\Team;
+use App\Modules\Teams\Notifications\TeamInvitationNotification;
+use App\Modules\Users\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;

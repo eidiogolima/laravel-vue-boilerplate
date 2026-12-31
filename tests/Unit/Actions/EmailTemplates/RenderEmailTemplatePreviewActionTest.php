@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use App\Actions\EmailTemplates\RenderEmailTemplatePreviewAction;
-use App\Enums\EmailPreviewScheme;
-use App\Enums\EmailTemplate;
-use App\Models\User;
+use App\Modules\EmailTemplates\Actions\RenderEmailTemplatePreviewAction;
+use App\Modules\EmailTemplates\Enums\EmailPreviewScheme;
+use App\Modules\EmailTemplates\Enums\EmailTemplate;
+use App\Modules\Users\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

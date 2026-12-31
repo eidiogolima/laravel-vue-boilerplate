@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Actions\Teams\ListTeamInvitationsAction;
-use App\Models\Team;
-use App\Models\TeamInvitation;
+use App\Modules\Teams\Actions\ListTeamInvitationsAction;
+use App\Modules\Teams\Models\Team;
+use App\Modules\Teams\Models\TeamInvitation;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

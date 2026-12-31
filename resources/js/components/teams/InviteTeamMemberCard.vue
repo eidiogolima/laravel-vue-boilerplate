@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Form } from '@inertiajs/vue3';
-import TeamInvitationController from '@/actions/App/Http/Controllers/Teams/TeamInvitationController';
+import TeamInvitationController from '@/actions/App/Modules/Teams/Http/Controllers/TeamInvitationController';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import {

@@ -171,9 +171,7 @@ const tooltipStyle = computed(() =>
 
         <table class="sr-only">
             <caption>
-                {{
-                    seriesLabel
-                }}
+                {{ seriesLabel }}
             </caption>
             <tbody>
                 <tr v-for="item in items" :key="item.label">
