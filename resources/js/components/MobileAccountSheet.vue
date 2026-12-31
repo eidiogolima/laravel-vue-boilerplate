@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { Link, router, usePage } from '@inertiajs/vue3';
-import { ChevronRight, LogOut, Settings } from '@lucide/vue';
+import { ChevronRight, ExternalLink, LogOut, Settings } from '@lucide/vue';
 import { computed, ref } from 'vue';
 import AppearanceSegmentedControl from '@/components/appearance/AppearanceSegmentedControl.vue';
+import GithubIcon from '@/components/GithubIcon.vue';
 import {
     Sheet,
     SheetContent,
@@ -12,6 +13,7 @@ import {
     SheetTrigger,
 } from '@/components/ui/sheet';
 import UserInfo from '@/components/UserInfo.vue';
+import { GITHUB_REPOSITORY_URL } from '@/lib/links';
 import { trans } from '@/lib/translation';
 import { logout } from '@/routes';
 import { edit as editProfile } from '@/routes/profile';
@@ -96,7 +98,7 @@ const handleLogout = (): void => {
                     <Link
                         :href="editProfile()"
                         @click="close"
-                        class="flex items-center gap-3 px-4 py-3.5 text-sm font-medium transition-colors active:bg-muted"
+                        class="flex items-center gap-3 border-b px-4 py-3.5 text-sm font-medium transition-colors active:bg-muted"
                     >
                         <Settings class="size-5" />
                         {{ trans('Settings') }}
@@ -104,6 +106,19 @@ const handleLogout = (): void => {
                             class="ml-auto size-4 text-muted-foreground"
                         />
                     </Link>
+                    <a
+                        :href="GITHUB_REPOSITORY_URL"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex items-center gap-3 px-4 py-3.5 text-sm font-medium transition-colors active:bg-muted"
+                        data-test="mobile-github-link"
+                    >
+                        <GithubIcon class="size-5" />
+                        {{ trans('GitHub repository') }}
+                        <ExternalLink
+                            class="ml-auto size-4 text-muted-foreground"
+                        />
+                    </a>
                 </nav>
 
                 <div

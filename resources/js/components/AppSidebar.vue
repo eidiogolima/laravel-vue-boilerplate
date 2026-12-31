@@ -2,6 +2,7 @@
 import { Link, usePage } from '@inertiajs/vue3';
 import { ShieldCheck } from '@lucide/vue';
 import AppLogo from '@/components/AppLogo.vue';
+import GithubIcon from '@/components/GithubIcon.vue';
 import NavAppearance from '@/components/NavAppearance.vue';
 import NavMain from '@/components/NavMain.vue';
 import NavUser from '@/components/NavUser.vue';
@@ -17,6 +18,8 @@ import {
 import { useMainNavigation } from '@/composables/useAppNavigation';
 import { dashboard } from '@/routes';
 import { dashboard as adminDashboard } from '@/routes/admin';
+import { GITHUB_REPOSITORY_URL } from '@/lib/links';
+import { trans } from '@/lib/translation';
 import type { NavItem } from '@/types';
 
 const page = usePage();
@@ -58,6 +61,21 @@ const canAccessAdminPanel = page.props.auth.can.accessAdminPanel;
         </SidebarContent>
 
         <SidebarFooter>
+            <SidebarMenu>
+                <SidebarMenuItem>
+                    <SidebarMenuButton as-child tooltip="GitHub">
+                        <a
+                            :href="GITHUB_REPOSITORY_URL"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-test="sidebar-github-link"
+                        >
+                            <GithubIcon />
+                            <span>{{ trans('GitHub repository') }}</span>
+                        </a>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+            </SidebarMenu>
             <NavAppearance />
             <NavUser />
         </SidebarFooter>

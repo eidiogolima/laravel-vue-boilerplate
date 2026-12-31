@@ -523,5 +523,6 @@
     "Pending: :items. Follow the activation steps below.": "Pendiente: :items. Sigue los pasos de activación a continuación.",
     "See which external services are connected and what to do to turn each one on or off.": "Consulta qué servicios externos están conectados y qué hacer para activar o desactivar cada uno.",
     "Switch team": "Cambiar de equipo",
-    "Manage teams": "Gestionar equipos"
+    "Manage teams": "Gestionar equipos",
+    "GitHub repository": "Repositorio en GitHub"
 }
