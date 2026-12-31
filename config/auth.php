@@ -6,6 +6,8 @@ use App\Modules\Users\Models\User;
 
 return [
 
+    'verify_email' => (bool) env('AUTH_VERIFY_EMAIL', false),
+
     /*
     |--------------------------------------------------------------------------
     | Authentication Defaults

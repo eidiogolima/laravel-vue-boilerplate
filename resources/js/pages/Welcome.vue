@@ -205,17 +205,17 @@ const frequentlyAskedQuestions = [
 
     <div class="flex min-h-screen flex-col bg-background text-foreground">
         <header
-            class="sticky top-0 z-50 border-b border-border/60 bg-background/70 backdrop-blur-xl"
+            class="sticky top-0 z-50 border-b border-border/60 bg-background/70 pt-[env(safe-area-inset-top)] backdrop-blur-xl"
         >
             <div
-                class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-6"
+                class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6"
             >
                 <Link
                     :href="home()"
-                    class="flex items-center gap-2 font-semibold"
+                    class="flex min-w-0 items-center gap-2 font-semibold"
                 >
-                    <AppLogoIcon class="size-7 fill-current" />
-                    {{ appName }}
+                    <AppLogoIcon class="size-7 shrink-0 fill-current" />
+                    <span class="truncate">{{ appName }}</span>
                 </Link>
 
                 <nav class="hidden items-center gap-8 text-sm md:flex">
@@ -229,18 +229,18 @@ const frequentlyAskedQuestions = [
                     </a>
                 </nav>
 
-                <div class="flex items-center gap-2">
+                <div class="flex shrink-0 items-center gap-1 sm:gap-2">
                     <LocaleSwitcher />
-                    <Button v-if="isAuthenticated" as-child>
+                    <Button v-if="isAuthenticated" size="sm" as-child>
                         <Link :href="dashboard()">{{
                             trans('Dashboard')
                         }}</Link>
                     </Button>
                     <template v-else>
-                        <Button variant="ghost" as-child>
+                        <Button variant="ghost" size="sm" as-child>
                             <Link :href="login()">{{ trans('Log in') }}</Link>
                         </Button>
-                        <Button as-child>
+                        <Button size="sm" as-child>
                             <Link :href="register()">{{
                                 trans('Get started')
                             }}</Link>

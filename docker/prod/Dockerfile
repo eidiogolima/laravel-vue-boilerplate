@@ -1,9 +1,14 @@
 FROM php:8.5.12-fpm-alpine AS base
 
-RUN docker-php-ext-install -j"$(nproc)" \
+RUN apk upgrade --no-cache \
+    && apk add --no-cache libpq \
+    && apk add --no-cache --virtual .build-deps postgresql-dev \
+    && docker-php-ext-install -j"$(nproc)" \
         pdo_mysql \
+        pdo_pgsql \
         pcntl \
         bcmath \
+    && apk del .build-deps \
     && rm -rf /tmp/* /usr/local/lib/php/test /usr/local/php/man
 
 WORKDIR /var/www/html

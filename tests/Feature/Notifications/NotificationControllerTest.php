@@ -8,6 +8,10 @@ use App\Modules\Users\Models\User;
 use Illuminate\Notifications\DatabaseNotification;
 use Inertia\Testing\AssertableInertia as Assert;
 
+beforeEach(function () {
+    config(['auth.verify_email' => true]);
+});
+
 function sendAlertTo(User $user, string $title = 'Alert', NotificationLevel $level = NotificationLevel::Info): DatabaseNotification
 {
     $user->notify(new SystemAlertNotification($title, 'Alert message', $level, '/dashboard'));

@@ -8,6 +8,7 @@ use App\Modules\Teams\Models\Team;
 use App\Modules\Teams\Models\TeamMembership;
 use App\Modules\Users\Enums\UserRole;
 use Database\Factories\UserFactory;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -55,6 +56,24 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     protected $attributes = [
         'role' => 'user',
     ];
+
+    public function hasVerifiedEmail(): bool
+    {
+        if (! config('auth.verify_email')) {
+            return true;
+        }
+
+        return $this->email_verified_at !== null;
+    }
+
+    public function sendEmailVerificationNotification(): void
+    {
+        if (! config('auth.verify_email')) {
+            return;
+        }
+
+        $this->notify(new VerifyEmail);
+    }
 
     /**
      * Get the attributes that should be cast.
