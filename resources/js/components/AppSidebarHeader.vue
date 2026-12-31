@@ -23,7 +23,7 @@ const appName = usePage().props.name;
 
 <template>
     <header
-        class="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-sidebar-border/70 bg-background/85 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-xl transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 md:h-16 md:px-6 md:pt-0"
+        class="sticky top-0 z-30 flex h-[calc(3.5rem+env(safe-area-inset-top))] shrink-0 items-center gap-2 border-b border-sidebar-border/70 bg-background/85 px-4 pt-[env(safe-area-inset-top)] backdrop-blur-xl transition-[width,height] ease-linear md:h-16 md:px-6 md:pt-0 group-has-data-[collapsible=icon]/sidebar-wrapper:md:h-12"
     >
         <Link
             :href="dashboard()"

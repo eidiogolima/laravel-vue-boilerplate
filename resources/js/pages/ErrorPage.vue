@@ -102,7 +102,9 @@ const reload = (): void => {
             />
         </div>
 
-        <header class="flex items-center justify-center px-6 py-8">
+        <header
+            class="flex items-center justify-center px-6 pt-[calc(2rem+env(safe-area-inset-top))] pb-8"
+        >
             <Link
                 :href="home()"
                 class="flex items-center gap-2 rounded-md text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring"

@@ -110,7 +110,9 @@ const highlights = [
             </p>
         </aside>
 
-        <main class="flex flex-col p-6 md:p-10">
+        <main
+            class="flex flex-col p-6 pt-[calc(1.5rem+env(safe-area-inset-top))] md:p-10"
+        >
             <div class="flex items-center justify-between">
                 <Link
                     :href="home()"

@@ -205,7 +205,7 @@ const frequentlyAskedQuestions = [
 
     <div class="flex min-h-screen flex-col bg-background text-foreground">
         <header
-            class="sticky top-0 z-50 border-b border-border/60 bg-background/70 backdrop-blur-xl"
+            class="sticky top-0 z-50 border-b border-border/60 bg-background/70 pt-[env(safe-area-inset-top)] backdrop-blur-xl"
         >
             <div
                 class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6"
