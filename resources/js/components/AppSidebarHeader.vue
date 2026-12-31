@@ -30,7 +30,7 @@ const appName = usePage().props.name;
             class="flex shrink-0 items-center gap-2 font-semibold md:hidden"
         >
             <AppLogoIcon class="size-6 fill-current" />
-            <span class="hidden min-[400px]:inline">{{ appName }}</span>
+            <span class="hidden min-[480px]:inline">{{ appName }}</span>
         </Link>
         <div class="hidden items-center gap-2 md:flex">
             <SidebarTrigger class="-ml-1" />
@@ -41,9 +41,7 @@ const appName = usePage().props.name;
         <div class="ml-auto flex min-w-0 items-center gap-1 sm:gap-2">
             <TeamSwitcher />
             <LocaleSwitcher />
-            <div class="hidden md:block">
-                <NotificationBell />
-            </div>
+            <NotificationBell />
         </div>
     </header>
 </template>
