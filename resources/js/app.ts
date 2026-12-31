@@ -1,4 +1,6 @@
 import { createInertiaApp, router } from '@inertiajs/vue3';
+import { createApp } from 'vue';
+import PullToRefresh from '@/components/PullToRefresh.vue';
 import {
     initializeTheme,
     syncThemeWithPage,
@@ -56,4 +58,10 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
     window.addEventListener('load', () => {
         void navigator.serviceWorker.register('/sw.js');
     });
+}
+
+if (window.matchMedia('(pointer: coarse)').matches) {
+    const pullToRefreshRoot = document.createElement('div');
+    document.body.appendChild(pullToRefreshRoot);
+    createApp(PullToRefresh).mount(pullToRefreshRoot);
 }
